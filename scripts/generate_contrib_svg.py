@@ -265,19 +265,19 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
     stats = compute_stats(days)
     max_count = max(1, stats["max_day"])
 
-    width = 980
-    height = 424
+    width = 940
+    height = 345
 
     # Aerial oblique-isometric basis vectors
-    c_x, c_y = 14.0, 2.35
-    r_x, r_y = -11.5, 11.2
+    c_x, c_y = 13.8, 2.25
+    r_x, r_y = -11.2, 10.8
     fc_x, fc_y = c_x * 0.80, c_y * 0.80
     fr_x, fr_y = r_x * 0.80, r_y * 0.80
 
     mid_col = (num_cols - 1) / 2.0
     mid_row = 3.0
     center_x = width / 2.0 + 4.0
-    center_y = 272.0
+    center_y = 224.0
 
     origin_x = center_x - (mid_col * c_x + mid_row * r_x)
     origin_y = center_y - (mid_col * c_y + mid_row * r_y)
@@ -501,7 +501,7 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
                 f'<circle cx="{fmt(rx)}" cy="{fmt(ry - ant_h)}" r="2.2" fill="#ffffff" filter="url(#glow-strong)" class="beacon"/>'
             )
             beams_svg.append(
-                f'<rect x="{fmt(rx - 3.2)}" y="{fmt(max(44, ry - 70))}" width="6.4" height="{fmt(ry - max(44, ry - 70))}" '
+                f'<rect x="{fmt(rx - 3.2)}" y="{fmt(max(10, ry - 70))}" width="6.4" height="{fmt(ry - max(10, ry - 70))}" '
                 f'fill="url(#spire-beam)" opacity="0">'
                 f'<animate attributeName="opacity" values="0;0;0.34;0.34;0;0" '
                 f'keyTimes="0;{k_rs};{k_re};{k_bs};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
@@ -561,7 +561,7 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
             f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
             f'keyTimes="0;{k_d0};{k_ds};{k_im};{k_ip};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
             f'<animateTransform attributeName="transform" type="translate" '
-            f'values="{fmt(bx)} 42;{fmt(bx)} 42;{fmt(bx)} {fmt(by)};{fmt(bx)} {fmt(by)}" '
+            f'values="{fmt(bx)} 10;{fmt(bx)} 10;{fmt(bx)} {fmt(by)};{fmt(bx)} {fmt(by)}" '
             f'keyTimes="0;{k_ds};{k_im};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
             f'<line x1="0" y1="-26" x2="0" y2="-3" stroke="{b_col}" stroke-width="{4.2 if is_pk else 3.2}" stroke-linecap="round" opacity="0.88"/>'
             f'<line x1="0" y1="-16" x2="0" y2="-2" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>'
@@ -661,25 +661,17 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
         f'</g>'
     )
 
-    legend_x = width - 166
-    legend_y = height - 24
+    legend_x = width - 150
+    legend_y = height - 12
     legend_cells = "".join(
-        f'<rect x="{fmt(legend_x + 34 + i * 13.5)}" y="{fmt(legend_y - 8)}" width="10" height="10" rx="2" '
+        f'<rect x="{fmt(legend_x + 32 + i * 13)}" y="{fmt(legend_y - 8)}" width="9.5" height="9.5" rx="2" '
         f'fill="{TIER_FACES[i][1]}" stroke="{TIER_FACES[i][3]}" stroke-width="0.6"/>'
         for i in range(5)
     )
 
-    year_span = f"{days[0].date.year}" if days[0].date.year == days[-1].date.year else f"{days[0].date.year}-{days[-1].date.year}"
-
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="Commit City 3D Miner and Orbital Strike for {html.escape(username)}">
   <title>COMMIT_CITY_3D // {html.escape(username)} — Build, Blast, Rebuild</title>
   <defs>
-    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{COLORS['bg_0']}"/>
-      <stop offset="52%" stop-color="{COLORS['bg_1']}"/>
-      <stop offset="100%" stop-color="{COLORS['bg_2']}"/>
-    </linearGradient>
-
     <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{COLORS['cyan']}"/>
       <stop offset="38%" stop-color="{COLORS['sky']}"/>
@@ -695,7 +687,7 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
 
     <linearGradient id="spire-beam" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.78"/>
     </linearGradient>
 
     <radialGradient id="blast-grad" cx="50%" cy="50%" r="50%">
@@ -704,20 +696,6 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
       <stop offset="70%" stop-color="#f97316" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
     </radialGradient>
-
-    <radialGradient id="sky-glow-cyan" cx="30%" cy="62%" r="48%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="sky-glow-purple" cx="72%" cy="56%" r="46%">
-      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
-    </radialGradient>
-
-    <pattern id="bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.55" opacity="0.22"/>
-    </pattern>
 
     <filter id="glow-strong" x="-80%" y="-80%" width="260%" height="260%">
       <feGaussianBlur stdDeviation="2.6" result="blur"/>
@@ -732,103 +710,56 @@ def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
     <filter id="shadow-blur" x="-20%" y="-20%" width="140%" height="160%">
       <feGaussianBlur stdDeviation="12"/>
     </filter>
-
-    <clipPath id="frame-clip">
-      <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="12"/>
-    </clipPath>
   </defs>
 
   <style>
     .mono {{ font-family: 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-    @keyframes pulse-live {{ 0%, 100% {{ opacity: 0.4; }} 50% {{ opacity: 1; }} }}
     @keyframes beacon-blink {{ 0%, 100% {{ opacity: 0.4; }} 50% {{ opacity: 1; }} }}
     @keyframes swing-pick {{
       0%, 100% {{ transform: rotate(-28deg); }}
       50% {{ transform: rotate(32deg); }}
     }}
-    .live-dot {{ animation: pulse-live 1.6s ease-in-out infinite; }}
     .beacon {{ animation: beacon-blink 1.4s ease-in-out infinite; }}
     .miner-arm {{ transform-box: fill-box; transform-origin: 0% 100%; animation: swing-pick 0.28s ease-in-out infinite; }}
   </style>
 
-  <g clip-path="url(#frame-clip)">
-    <!-- Night Sky & Ambient Nebula -->
-    <rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="url(#bg-grad)"/>
-    <rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="url(#sky-glow-cyan)"/>
-    <rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="url(#sky-glow-purple)"/>
-    <rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="url(#bg-grid)"/>
-    <g id="stars">{"".join(stars_svg)}</g>
+  <!-- Subtle Twinkling Stars (Transparent Background — blends natively into GitHub README!) -->
+  <g id="stars" opacity="0.72">{"".join(stars_svg)}</g>
 
-    <!-- Terminal-Style Top Bar -->
-    <rect x="2" y="2" width="{width - 4}" height="38" fill="{COLORS['topbar']}"/>
-    <line x1="2" y1="40" x2="{width - 2}" y2="40" stroke="{COLORS['border']}" stroke-width="1"/>
-    <path d="M 16 3 L {width - 16} 3" stroke="url(#accent-line)" stroke-width="2.2" stroke-linecap="round"/>
-    <circle cx="24" cy="21" r="5.5" fill="#ef4444"/>
-    <circle cx="42" cy="21" r="5.5" fill="#f59e0b"/>
-    <circle cx="60" cy="21" r="5.5" fill="#10b981"/>
+  <!-- Atmospheric Light Pillars behind Emerald Spires -->
+  <g id="spire-beams">{"".join(beams_svg)}</g>
 
-    <rect x="86" y="9" width="440" height="24" rx="6" fill="{COLORS['tab_bg']}" stroke="{COLORS['border']}" stroke-width="0.9"/>
-    <text x="306" y="25" fill="{COLORS['text_muted']}" class="mono" font-size="11" text-anchor="middle" font-weight="600" letter-spacing="0.5">
-      sujith@core — COMMIT_CITY_3D // <tspan fill="{COLORS['cyan']}">{year_span}</tspan>
-    </text>
+  <!-- Floating 3D Isometric Platform -->
+  <g id="platform">{platform_svg}</g>
 
-    <!-- Right-Aligned Telemetry HUD -->
-    <g class="mono" font-size="10.4" text-anchor="end">
-      <circle cx="{width - 398}" cy="21" r="3.4" fill="{COLORS['emerald']}" class="live-dot"/>
-      <text x="{width - 290}" y="25" fill="{COLORS['cyan']}" font-weight="700">COMMITS: {stats['total']:,}</text>
-      <text x="{width - 166}" y="25" fill="{COLORS['sky']}" font-weight="700">STREAK: {stats['longest_streak']}D</text>
-      <text x="{width - 24}" y="25" fill="{COLORS['mint']}" font-weight="700">SPIRES: {stats['spires']} • MAX {stats['max_day']}</text>
-    </g>
+  <!-- Painter's-Order 3D Skyline -->
+  <g id="city-skyline">{"".join(buildings_svg)}</g>
 
-    <!-- Live Act Indicator Badge -->
-    {phases_svg}
+  <!-- Peak Spire Callout -->
+  {peak_callout}
 
-    <!-- Atmospheric Light Pillars behind Emerald Spires -->
-    <g id="spire-beams">{"".join(beams_svg)}</g>
-
-    <!-- Floating 3D Isometric Platform -->
-    <g id="platform">{platform_svg}</g>
-
-    <!-- Painter's-Order 3D Skyline -->
-    <g id="city-skyline">{"".join(buildings_svg)}</g>
-
-    <!-- Peak Spire Callout -->
-    {peak_callout}
-
-    <!-- ACT 1: Mining Build Sparks & Cyber-Miner Bot -->
-    <g id="miner-sparks">{"".join(miner_sparks_svg)}</g>
-    <g id="cyber-miner" opacity="0">
-      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="{miner_vis_times}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
-      <animateTransform attributeName="transform" type="translate" values="{miner_vals}" keyTimes="{miner_times}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
-      {build_miner_svg()}
-    </g>
-
-    <!-- ACT 2: Orbital Falling Bombs & Explosions -->
-    <g id="falling-bombs" filter="url(#glow-soft)">{"".join(bombs_svg)}</g>
-    <g id="blast-effects">{"".join(blasts_svg)}</g>
-
-    <!-- ACT 3: SHIP -> BREAK -> REBUILD Mindset Card -->
-    {rebuild_overlay}
-
-    <!-- Diagonal Month Labels -->
-    <g id="months">{"".join(month_labels)}</g>
-
-    <!-- Footer Legend -->
-    <text x="26" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5" font-weight="600">
-      BUILD → BLAST → REBUILD • @{html.escape(username)} • {stats['active_days']} ACTIVE DAYS • PEAK {stats['max_day']} ({html.escape(stats['peak_date'])})
-    </text>
-    <text x="{fmt(legend_x)}" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5">Less</text>
-    {legend_cells}
-    <text x="{fmt(legend_x + 106)}" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5">More</text>
-
-    <!-- Cycle Progress Bar -->
-    <rect x="26" y="{height - 12}" width="{width - 52}" height="2.8" rx="1.4" fill="#131c31"/>
-    <rect x="26" y="{height - 12}" width="0" height="2.8" rx="1.4" fill="url(#accent-line)">
-      <animate attributeName="width" values="0;{width - 52}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
-    </rect>
+  <!-- ACT 1: Mining Build Sparks & Cyber-Miner Bot -->
+  <g id="miner-sparks">{"".join(miner_sparks_svg)}</g>
+  <g id="cyber-miner" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="{miner_vis_times}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="{miner_vals}" keyTimes="{miner_times}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
+    {build_miner_svg()}
   </g>
 
-  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="12" fill="none" stroke="{COLORS['border']}" stroke-width="1.5"/>
+  <!-- ACT 2: Orbital Falling Bombs & Explosions -->
+  <g id="falling-bombs" filter="url(#glow-soft)">{"".join(bombs_svg)}</g>
+  <g id="blast-effects">{"".join(blasts_svg)}</g>
+
+  <!-- Diagonal Month Labels -->
+  <g id="months">{"".join(month_labels)}</g>
+
+  <!-- Minimal Native Legend -->
+  <text x="20" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5" font-weight="600">
+    {stats['total']:,} contributions • {stats['active_days']} active days • longest streak {stats['longest_streak']}d
+  </text>
+  <text x="{fmt(legend_x)}" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5">Less</text>
+  {legend_cells}
+  <text x="{fmt(legend_x + 102)}" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5">More</text>
 </svg>
 """
     return svg
