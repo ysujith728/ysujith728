@@ -21,14 +21,15 @@
   <br>
 
   <!-- Hero Header -->
-  <h1>👋 Hi, I'm Sri Sai Sujith</h1>
-  <h3>Full-Stack Developer &bull; AI Engineer &bull; Agent Builder</h3>
+  <p align="center">
+    <img src="./assets/hero-name.svg" alt="Hi, I'm Sujith" width="680" />
+  </p>
 
-  <!-- Animated Typing Section -->
+  <!-- Animated Typing Section (dead-center, same content) -->
   <p align="center">
     <a href="https://github.com/ysujith728">
       <img
-        src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&duration=2500&pause=1000&color=00F2FE&center=true&vCenter=true&multiline=false&width=750&lines=Full-Stack+Developer+%E2%80%A2+AI+Engineer+%E2%80%A2+Agent+Builder;Building+Autonomous+AI+Agents+%26+Multi-Tool+Workflows;Engineering+Production+RAG+%26+LLM+Applications;Architecting+Robust+Java+Backends+%26+Scalable+APIs;Designing+Interactive+Full-Stack+%26+Intelligent+Web+Apps;Always+Building.+Always+Learning."
+        src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=19&duration=2500&pause=1000&color=00F2FE&center=true&vCenter=true&multiline=false&width=820&height=36&lines=Full-Stack+Developer+%E2%80%A2+AI+Engineer+%E2%80%A2+Agent+Builder;Building+Autonomous+AI+Agents+%26+Multi-Tool+Workflows;Engineering+Production+RAG+%26+LLM+Applications;Architecting+Robust+Java+Backends+%26+Scalable+APIs;Designing+Interactive+Full-Stack+%26+Intelligent+Web+Apps;Always+Building.+Always+Learning."
         alt="Typing SVG Banner"
       />
     </a>
