@@ -673,7 +673,7 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
   <p align="center">
     <a href="https://github.com/ysujith728">
       <img
-        src="./assets/contribution-animation.svg"
+        src="./assets/contribution-animation.svg?v=2"
         alt="3D Isometric Commit City Contribution Skyline"
         width="100%"
       />
