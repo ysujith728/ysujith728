@@ -654,39 +654,13 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
     </a>
   </p>
 
-  <br>
-
-  <table border="0">
-    <tr>
-      <td align="center" valign="middle">
-        <a href="https://github.com/ysujith728">
-          <img
-            src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ysujith728&theme=tokyonight"
-            alt="GitHub Profile Overview"
-          />
-        </a>
-      </td>
-      <td align="center" valign="middle">
-        <a href="https://github.com/ysujith728">
-          <img
-            src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ysujith728&theme=tokyonight"
-            alt="Repositories per Language"
-          />
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center">
-        <br>
-        <a href="https://github.com/ysujith728">
-          <img
-            src="https://streak-stats.demolab.com/?user=ysujith728&theme=tokyonight&hide_border=true&background=0d1117&ring=00f2fe&fire=4facfe&currStreakLabel=00f2fe"
-            alt="GitHub Contribution Streak"
-          />
-        </a>
-      </td>
-    </tr>
-  </table>
+  <p align="center">
+    <a href="https://github.com/ysujith728"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ysujith728&theme=tokyonight" alt="GitHub Profile Overview" width="66%" /></a>
+    <a href="https://github.com/ysujith728"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ysujith728&theme=tokyonight" alt="Repositories per Language" width="32%" /></a>
+  </p>
+  <p align="center">
+    <a href="https://github.com/ysujith728"><img src="https://streak-stats.demolab.com/?user=ysujith728&theme=tokyonight&hide_border=true&background=0d1117&ring=00f2fe&fire=4facfe&currStreakLabel=00f2fe" alt="GitHub Contribution Streak" width="495" /></a>
+  </p>
 
 </div>
 
