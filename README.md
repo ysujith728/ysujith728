@@ -429,10 +429,10 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 Enhances robotic spatial SLAM by integrating scene-text comprehension into semantic mapping. Detects environmental text with EasyOCR, eliminates OCR noise via Text Error Correction & Classification (TECC), enriches understanding with FAISS vector RAG, and builds a queryable semantic map.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python,fastapi,opencv&theme=dark" height="36" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="36" height="36" alt="FAISS" title="FAISS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/huggingface.svg" width="36" height="36" alt="Hugging Face" title="Hugging Face" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,fastapi,opencv&theme=dark" height="30" alt="Core Stack" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="30" height="30" alt="FAISS" title="FAISS" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/huggingface.svg" width="30" height="30" alt="Hugging Face" title="Hugging Face" />
 </p>
 
 - **Key Highlights:** Real-time OCR correction pipeline, dense vector knowledge retrieval, spatial semantic map generation.
@@ -449,13 +449,13 @@ Enhances robotic spatial SLAM by integrating scene-text comprehension into seman
 
 Agentic reasoning system built with LangGraph to orchestrate complex analytical tasks over massive open datasets. Dispatches multi-tool ReAct loops over DuckDB for high-speed SQL analytics across millions of taxi trips, performs FAISS vector search on metadata PDFs, and logs executions.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python,fastapi&theme=dark" height="36" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="36" height="36" alt="LangGraph" title="LangGraph" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langchain.svg" width="36" height="36" alt="LangChain" title="LangChain" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="36" height="36" alt="DuckDB" title="DuckDB" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="36" height="36" alt="Groq" title="Groq" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/pandas.svg" width="36" height="36" alt="Pandas" title="Pandas" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,fastapi&theme=dark" height="30" alt="Core Stack" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="30" height="30" alt="LangGraph" title="LangGraph" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langchain.svg" width="30" height="30" alt="LangChain" title="LangChain" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="30" height="30" alt="DuckDB" title="DuckDB" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="30" height="30" alt="Groq" title="Groq" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/pandas.svg" width="30" height="30" alt="Pandas" title="Pandas" />
 </p>
 
 - **Key Highlights:** ReAct tool orchestration, dynamic SQL over Parquet, conversational memory, 100% test evaluation harness.
@@ -475,11 +475,11 @@ Agentic reasoning system built with LangGraph to orchestrate complex analytical 
 
 Safety-critical Clinical Decision Support (CDS) architecture guarding against LLM hallucinations. Employs a compiled cyclic LangGraph state machine that extracts factual claims, validates against medical texts, self-corrects invalid assertions, and applies a Split Conformal Prediction abstention gate.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn&theme=dark" height="36" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="36" height="36" alt="LangGraph" title="LangGraph" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="36" height="36" alt="FAISS" title="FAISS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/streamlit.svg" width="36" height="36" alt="Streamlit" title="Streamlit" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn&theme=dark" height="30" alt="Core Stack" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="30" height="30" alt="LangGraph" title="LangGraph" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="30" height="30" alt="FAISS" title="FAISS" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/streamlit.svg" width="30" height="30" alt="Streamlit" title="Streamlit" />
 </p>
 
 - **Key Highlights:** Cyclic claim verification, mathematical safety guarantees ($1 - \alpha$), QLoRA fine-tuning, multi-hop retrieval.
@@ -496,8 +496,8 @@ Safety-critical Clinical Decision Support (CDS) architecture guarding against LL
 
 A full-stack platform enabling users to navigate an interactive 3D WebGL globe, click any territory, and instantly stream live radio broadcasts. Engineered with TOTP-based two-factor authentication, personal favorite feeds, and listening history tracking.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=react,ts,nodejs,express,prisma,sqlite,tailwind,threejs&theme=dark" height="36" alt="Core Stack" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,ts,nodejs,express,prisma,sqlite,tailwind,threejs&theme=dark" height="30" alt="Core Stack" />
 </p>
 
 - **Key Highlights:** Interactive 3D globe rendering in Three.js, secure authentication with TOTP 2FA, Prisma ORM database layer.
@@ -517,12 +517,12 @@ A full-stack platform enabling users to navigate an interactive 3D WebGL globe, 
 
 Intelligent document question-answering system capable of ingesting 300+ page enterprise PDFs. Deconstructs text into semantically cohesive chunks, generates dense vector representations with Sentence Transformers, indexes via FAISS, and streams sub-second answers using Groq LPU models.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python&theme=dark" height="36" alt="Python" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/flask.svg" width="36" height="36" alt="Flask" title="Flask" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="36" height="36" alt="Groq" title="Groq" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="36" height="36" alt="FAISS" title="FAISS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/numpy.svg" width="36" height="36" alt="NumPy" title="NumPy" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python&theme=dark" height="30" alt="Python" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/flask.svg" width="30" height="30" alt="Flask" title="Flask" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="30" height="30" alt="Groq" title="Groq" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="30" height="30" alt="FAISS" title="FAISS" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/numpy.svg" width="30" height="30" alt="NumPy" title="NumPy" />
 </p>
 
 - **Key Highlights:** High-throughput PDF extraction (`pdfplumber`/`PyPDF2`), vector similarity matching, low-latency LLM responses.
@@ -539,8 +539,8 @@ Intelligent document question-answering system capable of ingesting 300+ page en
 
 Full-stack travel intelligence application discovering every viable transit combination between destinations — direct flights, trains, connecting hubs, and mixed flight+train legs. Evaluates cost vs. duration tradeoffs, calculates accommodation budgets, and generates Gemini AI travel insights.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=js,react,nodejs,express,tailwind,vite&theme=dark" height="36" alt="Core Stack" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=js,react,nodejs,express,tailwind,vite&theme=dark" height="30" alt="Core Stack" />
 </p>
 
 - **Key Highlights:** Multimodal transit algorithms, animated ant-path CartoDB routes, Gemini travel insights, Haversine fallback distance math.
@@ -560,10 +560,10 @@ Full-stack travel intelligence application discovering every viable transit comb
 
 Natural Language Processing web system verifying scientific assertions against biomedical evidence. Evaluates claim veracity by retrieving relevant research and classifying statements as *Supported*, *Contradicted*, or *Not Enough Info* inside a modern reactive UI.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=ts,react,vite,tailwind&theme=dark" height="36" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/framermotion.svg" width="36" height="36" alt="Framer Motion" title="Framer Motion" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/shadcnui.svg" width="36" height="36" alt="shadcn/ui" title="shadcn/ui" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=ts,react,vite,tailwind&theme=dark" height="30" alt="Core Stack" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/framermotion.svg" width="30" height="30" alt="Framer Motion" title="Framer Motion" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/shadcnui.svg" width="30" height="30" alt="shadcn/ui" title="shadcn/ui" />
 </p>
 
 - **Key Highlights:** SciFact-inspired dataset parsing, semantic evidence retrieval, fluid animated user interface.
@@ -580,8 +580,8 @@ Natural Language Processing web system verifying scientific assertions against b
 
 Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leverages foundational data structures and algorithms — graph routing, priority dispatch queues, linked structures, and load-balancing heuristics to optimize package turnaround times.
 
-<p>
-  <img src="https://skillicons.dev/icons?i=java,idea,eclipse&theme=dark" height="36" alt="Core Stack" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=java,idea,eclipse&theme=dark" height="30" alt="Core Stack" />
 </p>
 
 - **Key Highlights:** Autonomous scheduling logic, graph-based flight path planning, priority drone allocation heuristics.
