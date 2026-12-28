@@ -31,115 +31,60 @@ Measure the bottlenecks. Test the failure modes. Ship.
 </details>
 
 
-## 🚀 What I'm Building
+## Featured projects
 
-<table width="100%">
-<tr>
-<td width="33.3%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 14px;">
+### [NYC Taxi Insight Agent](https://github.com/ysujith728/nyc-taxi-insight-agent)
 
-#### 🤖 Autonomous Agents
-Cyclic state machines with LangGraph, ReAct multi-tool reasoning, SQL generation over Parquet, and conformal abstention gates for safety-critical execution.
+*Which pickup zone had the most trips, and what does its location code mean?*
 
-</td>
-<td width="33.3%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 14px;">
+I built an agent that can answer both halves of that question. It runs SQL over millions of trips in Parquet files, then searches the data dictionary for definitions. It keeps conversational state so you can ask a follow-up without repeating the filters.
 
-#### 🔍 Production RAG & Search
-End-to-end document pipelines: recursive chunking, dense vector indexing via FAISS, HuggingFace embeddings, and low-latency Groq LPU inference.
+`LangGraph` `DuckDB` `FAISS` `FastAPI` `Groq`
 
-</td>
-<td width="33.3%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 14px;">
+### [GlobeRadio](https://github.com/ysujith728/GlobeRadio)
 
-#### ⚙️ Resilient Backends
-Enterprise-ready Java & Spring Boot services, async FastAPI servers, Prisma ORMs, and secure authentication models (TOTP 2FA, JWT).
+Spin a 3D globe, pick a country and tune in to one of **30,000+ radio stations**. I connected the WebGL interface to a Node.js backend that stores favorites and listening history and supports two-factor authentication.
 
-</td>
-</tr>
-<tr>
-<td width="33.3%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 14px;">
+`TypeScript` `React` `Three.js` `Express` `Prisma` `SQLite`
 
-#### 🌐 Interactive Web Platforms
-Responsive single-page web applications with React, TypeScript, Vite, Tailwind CSS, Framer Motion, and 3D globe visualization in Three.js.
+### [LP-SLAM-TECC](https://github.com/ysujith728/LP-SLAM-TECC)
 
-</td>
-<td width="33.3%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 14px;">
+A sign can tell a robot what a room is for. I combined scene-text recognition with robotic mapping so the robot can read signs, correct OCR errors and attach searchable labels to locations.
 
-#### 📊 Intelligent Data Systems
-In-memory analytical querying with DuckDB, tabular data wrangling with Pandas/NumPy, and comparative machine learning pipelines.
+`Python` `EasyOCR` `OpenCV` `FAISS` `Sentence Transformers`
 
-</td>
-<td width="33.3%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 14px;">
+### [SafeRoute-CDS](https://github.com/ysujith728/SafeRoute-CDS)
 
-#### 🛰️ Perception & Algorithmic Engines
-Robotic scene-text SLAM pipelines combining EasyOCR + semantic mapping, and algorithmic drone dispatch simulations in Java.
+I built a clinical decision support prototype that checks individual claims against retrieved passages. It revises unsupported claims and uses a threshold calibrated with split conformal prediction to decide when to withhold an answer.
 
-</td>
-</tr>
-</table>
+`LangGraph` `PyTorch` `QLoRA` `FAISS` `Streamlit`
 
-<!-- ================================================================= -->
-<!-- SIGNATURE SECTION: BUILDING AGENTS                                -->
-<!-- ================================================================= -->
+### More work
 
-## 🤖 Building Agents
+- **[SciVerify](https://github.com/ysujith728/SciVerify)** retrieves biomedical evidence and classifies claims as supported, contradicted or lacking evidence.
+- **[Groq Chatbot RAG](https://github.com/ysujith728/groq-chatbot-rag)** answers questions about **300+ page PDFs** using Flask, Sentence Transformers and FAISS.
+- **[ZENTRA](https://github.com/ysujith728/ZENTRA)** compares flight and rail combinations by time and cost, maps routes with CartoDB and adds travel suggestions from Gemini.
+- **[DSA Drone Delivery System](https://github.com/ysujith728/DSA-Drone-Delivery-System-main)** simulates fleet dispatch in Java with graph routing, priority queues and load balancing.
 
-Agentic AI is more than prompting — it is about **state orchestration, reliable tool calling, memory management, and deterministic verification**.
+## How I test my agents
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                       AGENTIC REASONING & TOOL ENGINE                       │
- └─────────────────────────────────────────────────────────────────────────────┘
-                                        │
-                                  [ User Query ]
-                                        ▼
-                        ┌───────────────────────────────┐
-                        │     FASTAPI ASYNC GATEWAY     │
-                        └───────────────┬───────────────┘
-                                        │
-                                        ▼
-                        ┌───────────────────────────────┐
-                        │   LANGGRAPH REASONING AGENT   │
-                        │   • State Graph Execution     │
-                        │   • Plan & ReAct Loop         │
-                        │   • Conversational Memory     │
-                        └───────┬───────────────┬───────┘
-                                │               │
-                ┌───────────────┘               └───────────────┐
-                ▼                                               ▼
-   ┌─────────────────────────┐                     ┌─────────────────────────┐
-   │     ANALYTICS & SQL     │                     │    SEMANTIC RETRIEVAL   │
-   │  • DuckDB In-Memory     │                     │  • FAISS Vector Store   │
-   │  • Parquet Data Lake    │                     │  • Sentence Embeddings  │
-   │  • Dynamic Query Exec   │                     │  • Domain Document RAG  │
-   └────────────┬────────────┘                     └────────────┬────────────┘
-                │                                               │
-                └───────────────────────┬───────────────────────┘
-                                        │
-                                        ▼
-                        ┌───────────────────────────────┐
-                        │     SAFETY & VERIFICATION     │
-                        │  • Factual Claim Checking     │
-                        │  • Cyclic Self-Correction     │
-                        │  • Conformal Abstention Gate  │
-                        └───────────────┬───────────────┘
-                                        │
-                                        ▼
-                        ┌───────────────────────────────┐
-                        │    FINAL SYNTHESIZED OUTPUT   │
-                        └───────────────────────────────┘
-```
+<p align="center">
+  <img src="./assets/agent.svg" width="100%" alt="FastAPI passes the request to LangGraph. The agent selects a SQL or search tool, checks the evidence and can retry, answer or defer.">
+</p>
 
-<div align="center">
+**Did the tools run?** The [taxi agent evaluation](https://github.com/ysujith728/nyc-taxi-insight-agent#readme) recorded responses for **6 of 6** test cases. That tells me the workflow completed. Checking each answer against the underlying trip records is a separate test.
 
-| Core Frameworks | Tool Integration | Vector & Storage | Verification & Safety |
-| :--- | :--- | :--- | :--- |
-| `LangGraph` &bull; `LangChain` | `DuckDB SQL` &bull; `FastAPI Tools` | `FAISS` &bull; `HuggingFace Embeddings` | `Cyclic Claim Correction` |
-| `Groq LPU (Llama 3)` &bull; `Python` | `Zone Lookup` &bull; `External APIs` | `Parquet Data Stores` | `Split Conformal Abstention` |
+**Did the model see the right evidence?** On [SciVerify’s eight held-out claims](https://github.com/ysujith728/SciVerify#readme), the classifier got **8 of 8** right with reference evidence. The full pipeline got **3 of 8** right. The extractor often chose background sentences and missed the findings. That gave me a specific place to improve retrieval.
 
-</div>
+<details>
+<summary><b>Inside the agent loop</b></summary>
 
-<!-- ================================================================= -->
-<!-- TECH STACK — UNIFIED ROUNDED DARK ICON SYSTEM                     -->
-<!-- ================================================================= -->
+- **Route.** FastAPI receives a request. LangGraph maintains conversation state while a ReAct loop selects SQL, a zone lookup or an external API.
+- **Retrieve.** I split documents into passages, embed them with Hugging Face models and index them in FAISS. LangChain connects tools to Llama 3 on Groq.
+- **Verify.** In SafeRoute-CDS, a verification step returns unsupported claims for correction. A separate gate can defer a request for review.
+
+</details>
+
 
 ## 💻 Tech Stack
 
@@ -313,224 +258,7 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 <!-- FEATURED PROJECTS                                                 -->
 <!-- ================================================================= -->
 
-## 🚀 Featured Projects
 
-<table width="100%">
-
-<!-- Row 1: LP-SLAM-TECC and NYC Taxi Insight Agent -->
-<tr>
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### 🤖 [LP-SLAM-TECC](https://github.com/ysujith728/LP-SLAM-TECC)
-> **Language-Perception SLAM with OCR Error Correction & RAG**
-
-Enhances robotic spatial SLAM by integrating scene-text comprehension into semantic mapping. Detects environmental text with EasyOCR, eliminates OCR noise via Text Error Correction & Classification (TECC), enriches understanding with FAISS vector RAG, and builds a queryable semantic map.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,opencv&theme=dark" height="30" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="30" height="30" alt="FAISS" title="FAISS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/huggingface.svg" width="30" height="30" alt="Hugging Face" title="Hugging Face" />
-</p>
-
-- **Key Highlights:** Real-time OCR correction pipeline, dense vector knowledge retrieval, spatial semantic map generation.
-- **Technologies:** `Python` &bull; `FastAPI` &bull; `EasyOCR` &bull; `OpenCV` &bull; `FAISS` &bull; `RAG` &bull; `Sentence Transformers`
-
-<p align="right"><a href="https://github.com/ysujith728/LP-SLAM-TECC"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### 🧠 [NYC Taxi Insight Agent](https://github.com/ysujith728/nyc-taxi-insight-agent)
-> **Multi-Tool Agentic AI for Parquet Analytics & Vector Retrieval**
-
-Agentic reasoning system built with LangGraph to orchestrate complex analytical tasks over massive open datasets. Dispatches multi-tool ReAct loops over DuckDB for high-speed SQL analytics across millions of taxi trips, performs FAISS vector search on metadata PDFs, and logs executions.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi&theme=dark" height="30" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="30" height="30" alt="LangGraph" title="LangGraph" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langchain.svg" width="30" height="30" alt="LangChain" title="LangChain" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="30" height="30" alt="DuckDB" title="DuckDB" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="30" height="30" alt="Groq" title="Groq" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/pandas.svg" width="30" height="30" alt="Pandas" title="Pandas" />
-</p>
-
-- **Key Highlights:** ReAct tool orchestration, dynamic SQL over Parquet, conversational memory, 100% test evaluation harness.
-- **Technologies:** `LangGraph` &bull; `LangChain` &bull; `DuckDB` &bull; `FAISS` &bull; `Groq LLM` &bull; `FastAPI` &bull; `Pandas`
-
-<p align="right"><a href="https://github.com/ysujith728/nyc-taxi-insight-agent"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-</tr>
-
-<!-- Row 2: SafeRoute-CDS and GlobeRadio -->
-<tr>
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### 🛡️ [SafeRoute-CDS](https://github.com/ysujith728/SafeRoute-CDS)
-> **Self-Correcting Agentic RAG with Conformal Abstention Gate**
-
-Safety-critical Clinical Decision Support (CDS) architecture guarding against LLM hallucinations. Employs a compiled cyclic LangGraph state machine that extracts factual claims, validates against medical texts, self-corrects invalid assertions, and applies a Split Conformal Prediction abstention gate.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn&theme=dark" height="30" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="30" height="30" alt="LangGraph" title="LangGraph" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="30" height="30" alt="FAISS" title="FAISS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/streamlit.svg" width="30" height="30" alt="Streamlit" title="Streamlit" />
-</p>
-
-- **Key Highlights:** Cyclic claim verification, mathematical safety guarantees ($1 - \alpha$), QLoRA fine-tuning, multi-hop retrieval.
-- **Technologies:** `Python` &bull; `LangGraph` &bull; `QLoRA` &bull; `PyTorch` &bull; `FAISS` &bull; `Conformal Prediction` &bull; `Streamlit`
-
-<p align="right"><a href="https://github.com/ysujith728/SafeRoute-CDS"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### 🌍 [GlobeRadio](https://github.com/ysujith728/GlobeRadio)
-> **Interactive 3D WebGL Globe & Live Global Radio Streaming SaaS**
-
-A full-stack platform enabling users to navigate an interactive 3D WebGL globe, click any territory, and instantly stream live radio broadcasts. Engineered with TOTP-based two-factor authentication, personal favorite feeds, and listening history tracking.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,ts,nodejs,express,prisma,sqlite,tailwind,threejs&theme=dark" height="30" alt="Core Stack" />
-</p>
-
-- **Key Highlights:** Interactive 3D globe rendering in Three.js, secure authentication with TOTP 2FA, Prisma ORM database layer.
-- **Technologies:** `React` &bull; `TypeScript` &bull; `Node.js` &bull; `Express` &bull; `Prisma ORM` &bull; `SQLite` &bull; `Three.js` &bull; `Tailwind CSS`
-
-<p align="right"><a href="https://github.com/ysujith728/GlobeRadio"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-</tr>
-
-<!-- Row 3: Groq Chatbot RAG and ZENTRA -->
-<tr>
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### ⚡ [Groq Chatbot RAG](https://github.com/ysujith728/groq-chatbot-rag)
-> **High-Speed Document RAG with FAISS & Groq Ultra-Fast Inference**
-
-Intelligent document question-answering system capable of ingesting 300+ page enterprise PDFs. Deconstructs text into semantically cohesive chunks, generates dense vector representations with Sentence Transformers, indexes via FAISS, and streams sub-second answers using Groq LPU models.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python&theme=dark" height="30" alt="Python" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/flask.svg" width="30" height="30" alt="Flask" title="Flask" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="30" height="30" alt="Groq" title="Groq" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="30" height="30" alt="FAISS" title="FAISS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/numpy.svg" width="30" height="30" alt="NumPy" title="NumPy" />
-</p>
-
-- **Key Highlights:** High-throughput PDF extraction (`pdfplumber`/`PyPDF2`), vector similarity matching, low-latency LLM responses.
-- **Technologies:** `Python` &bull; `Flask` &bull; `Groq API` &bull; `FAISS` &bull; `Sentence Transformers` &bull; `NumPy`
-
-<p align="right"><a href="https://github.com/ysujith728/groq-chatbot-rag"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### ✈️ [ZENTRA](https://github.com/ysujith728/ZENTRA)
-> **AI Travel Route Optimization & Multimodal Planning Platform**
-
-Full-stack travel intelligence application discovering every viable transit combination between destinations — direct flights, trains, connecting hubs, and mixed flight+train legs. Evaluates cost vs. duration tradeoffs, calculates accommodation budgets, and generates Gemini AI travel insights.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=js,react,nodejs,express,tailwind,vite&theme=dark" height="30" alt="Core Stack" />
-</p>
-
-- **Key Highlights:** Multimodal transit algorithms, animated ant-path CartoDB routes, Gemini travel insights, Haversine fallback distance math.
-- **Technologies:** `JavaScript` &bull; `React` &bull; `Node.js` &bull; `Express` &bull; `Google Gemini API` &bull; `Tailwind CSS` &bull; `CartoDB`
-
-<p align="right"><a href="https://github.com/ysujith728/ZENTRA"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-</tr>
-
-<!-- Row 4: SciVerify and DSA Drone Delivery System -->
-<tr>
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### 🔬 [SciVerify](https://github.com/ysujith728/SciVerify)
-> **AI-Powered Scientific Fact Verification System**
-
-Natural Language Processing web system verifying scientific assertions against biomedical evidence. Evaluates claim veracity by retrieving relevant research and classifying statements as *Supported*, *Contradicted*, or *Not Enough Info* inside a modern reactive UI.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,react,vite,tailwind&theme=dark" height="30" alt="Core Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/framermotion.svg" width="30" height="30" alt="Framer Motion" title="Framer Motion" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/shadcnui.svg" width="30" height="30" alt="shadcn/ui" title="shadcn/ui" />
-</p>
-
-- **Key Highlights:** SciFact-inspired dataset parsing, semantic evidence retrieval, fluid animated user interface.
-- **Technologies:** `TypeScript` &bull; `React 19` &bull; `Vite` &bull; `Tailwind CSS` &bull; `Framer Motion` &bull; `shadcn/ui` &bull; `NLP` &bull; `Semantic Search`
-
-<p align="right"><a href="https://github.com/ysujith728/SciVerify"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-
-<td width="50%" valign="top" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 18px;">
-
-### 🛸 [DSA Drone Delivery System](https://github.com/ysujith728/DSA-Drone-Delivery-System-main)
-> **Java Autonomous Drone Logistics & Algorithmic Dispatch Simulation**
-
-Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leverages foundational data structures and algorithms — graph routing, priority dispatch queues, linked structures, and load-balancing heuristics to optimize package turnaround times.
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,idea,eclipse&theme=dark" height="30" alt="Core Stack" />
-</p>
-
-- **Key Highlights:** Autonomous scheduling logic, graph-based flight path planning, priority drone allocation heuristics.
-- **Technologies:** `Java` &bull; `OOP System Design` &bull; `Graph Routing` &bull; `Priority Queues` &bull; `Scheduling Algorithms`
-
-<p align="right"><a href="https://github.com/ysujith728/DSA-Drone-Delivery-System-main"><b>Explore Repository &rarr;</b></a></p>
-
-</td>
-</tr>
-
-</table>
-
-<!-- ================================================================= -->
-<!-- ENGINEERING DOMAINS                                               -->
-<!-- ================================================================= -->
-
-## 🧩 Engineering Areas
-
-<table width="100%">
-<tr>
-<td width="33.3%" align="center" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
-<b>🤖 Agentic AI &amp; Workflows</b><br>
-<sub>LangGraph state machines, cyclic claim self-correction, ReAct loops, multi-tool calling</sub>
-</td>
-<td width="33.3%" align="center" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
-<b>🔍 RAG &amp; Vector Engines</b><br>
-<sub>Dense FAISS indexing, semantic search, document chunking, sub-second Groq inference</sub>
-</td>
-<td width="33.3%" align="center" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
-<b>⚙️ Java Backend &amp; APIs</b><br>
-<sub>Spring Boot, REST architecture, Hibernate/JPA, async FastAPI, Prisma ORM</sub>
-</td>
-</tr>
-<tr>
-<td width="33.3%" align="center" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
-<b>🌐 Full-Stack Web Development</b><br>
-<sub>React, TypeScript, Vite, Tailwind CSS, 3D WebGL (Three.js), modern responsive UI</sub>
-</td>
-<td width="33.3%" align="center" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
-<b>📊 Data Infrastructure &amp; OLAP</b><br>
-<sub>DuckDB over Parquet, PostgreSQL, MySQL, MongoDB, SQLite, Pandas data wrangling</sub>
-</td>
-<td width="33.3%" align="center" bgcolor="#0d1117" style="border: 1px solid #1e293b; border-radius: 8px; padding: 16px;">
-<b>🔌 Systems, OS &amp; Networks</b><br>
-<sub>C concurrency (pthreads, mutexes, IPC), Arduino robotics, QoS network analysis</sub>
-</td>
-</tr>
-</table>
-
-<!-- ================================================================= -->
-<!-- GITHUB ANALYTICS & ACTIVITY                                       -->
-<!-- ================================================================= -->
 
 ## 📊 GitHub Analytics & Activity
 
