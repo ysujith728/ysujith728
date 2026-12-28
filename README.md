@@ -1,127 +1,35 @@
-<!-- ================================================================= -->
-<!-- SRI SAI SUJITH — PREMIUM GITHUB PROFILE PORTFOLIO & DASHBOARD     -->
-<!-- High-Impact Developer Portfolio • Terminal Aesthetic • Dark Mode  -->
-<!-- ================================================================= -->
-
-<!-- Status / Workspace Identifier -->
 <p align="center">
-  <a href="https://github.com/ysujith728">
-    <img height="24" src="https://img.shields.io/badge/DEVELOPER_OS-v2.6_ACTIVE-00f2fe?style=for-the-badge&logo=powershell&logoColor=black&labelColor=0d1117" alt="Developer OS Status" />
-  </a>
-  <a href="https://github.com/ysujith728?tab=repositories">
-    <img height="24" src="https://img.shields.io/badge/STATUS-SHIPPING_AGENTIC_SYSTEMS-10b981?style=for-the-badge&logo=git&logoColor=white&labelColor=0d1117" alt="Current Status" />
-  </a>
-  <a href="mailto:yalahmanchi.sujith@gmail.com">
-    <img height="24" src="https://img.shields.io/badge/OPEN_TO-COLLABORATIONS-8b5cf6?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d1117" alt="Open to Collaboration" />
-  </a>
+  <img src="./assets/hero-name.svg" alt="Sri Sai Sujith Yalahmanchi · Full-stack developer, AI engineer and agent builder" width="100%">
 </p>
 
-<!-- Hero Header -->
 <p align="center">
-  <img src="./assets/hero-name.svg" alt="Hi, I'm Sujith" width="680" />
+  <a href="https://github.com/ysujith728"><img src="./assets/github.svg" width="27%" alt="GitHub · ysujith728"></a>
+  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217"><img src="./assets/linkedin.svg" width="27%" alt="LinkedIn · Sri Sai Sujith Yalahmanchi"></a>
+  <a href="mailto:yalahmanchi.sujith@gmail.com"><img src="./assets/email.svg" width="27%" alt="Email Sujith"></a>
 </p>
 
-<!-- Animated Typing Section (dead-center, same content) -->
 <p align="center">
-  <a href="https://github.com/ysujith728">
-    <img
-      src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=19&duration=2500&pause=1000&color=00F2FE&center=true&vCenter=true&multiline=false&width=820&height=36&lines=Full-Stack+Developer+%E2%80%A2+AI+Engineer+%E2%80%A2+Agent+Builder;Building+Autonomous+AI+Agents+%26+Multi-Tool+Workflows;Engineering+Production+RAG+%26+LLM+Applications;Architecting+Robust+Java+Backends+%26+Scalable+APIs;Designing+Interactive+Full-Stack+%26+Intelligent+Web+Apps;Always+Building.+Always+Learning."
-      alt="Typing SVG Banner"
-    />
-  </a>
+  <b>B.Tech in Computer Science and Engineering</b><br>
+  Amrita Vishwa Vidyapeetham &nbsp; · &nbsp; Open to collaboration
 </p>
 
-<!-- Hero Action Links -->
-<p align="center">
-  <a href="https://github.com/ysujith728" target="_blank">
-    <img height="24" src="https://img.shields.io/badge/GitHub-ysujith728-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
-  </a>
-  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217" target="_blank">
-    <img height="24" src="https://img.shields.io/badge/LinkedIn-Sri%20Sai%20Sujith-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
-  </a>
-  <a href="mailto:yalahmanchi.sujith@gmail.com">
-    <img height="24" src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Contact" />
-  </a>
-</p>
-
-<!-- ================================================================= -->
-<!-- DYNAMIC COMMAND SHELL                                             -->
-<!-- ================================================================= -->
-
-<table width="100%">
-<tr>
-<td bgcolor="#080c16" style="border: 1px solid #1e293b; border-radius: 12px; padding: 20px 24px;">
-
-<!-- Terminal Window Top Bar -->
-<div align="left" style="font-family: 'Fira Code', monospace; font-size: 13px; color: #64748b; margin-bottom: 12px;">
-  <span style="color:#ef4444; font-size: 14px;">●</span>
-  <span style="color:#f59e0b; font-size: 14px;">●</span>
-  <span style="color:#10b981; font-size: 14px;">●</span>&nbsp;&nbsp;&nbsp;
-  <b style="color:#94a3b8;">zsh — sujith@developer-core: ~/workspace (active)</b>
-</div>
-
-<!-- Live Typing Dynamic Shell -->
-<p align="center">
-  <img
-    src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=14&duration=2400&pause=1000&color=38BDF8&background=0D111700&center=false&vCenter=false&multiline=true&width=760&height=220&lines=sujith%40core%3A~%24+whoami;%E2%96%B8+Sri+Sai+Sujith+Yalahmanchi+(Full-Stack+Developer+%E2%80%A2+AI+Engineer);sujith%40core%3A~%24+sysinfo+--focus;%E2%96%B8+AI+Agents+%E2%80%A2+LangGraph+%E2%80%A2+RAG+%E2%80%A2+Java+Backend+%E2%80%A2+Modern+Web;sujith%40core%3A~%24+cat+~/mission.status;%E2%96%B8+Engineering+autonomous+multi-tool+agentic+systems+%26+scalable+APIs;sujith%40core%3A~%24+cat+~/philosophy.txt;%E2%96%B8+Build+Real+Things+%E2%86%92+Master+Internals+%E2%86%92+Ship+Value"
-    alt="Dynamic Command Shell"
-    width="100%"
-  />
-</p>
+I’m **Sri Sai Sujith Yalahmanchi**. I build AI agents, Java backends and interactive web apps. I’m especially interested in how software turns messy inputs into decisions you can check, whether those inputs are taxi records, text on a street sign or a stack of research papers.
 
 <details>
-<summary><b style="color: #38bdf8; cursor: pointer;">🔍 View Plain Text Terminal Output</b></summary>
+<summary><samp>sujith@developer-core ~ $ whoami</samp></summary>
 
-```bash
-┌──(sujith㉿developer-core)-[~]
-└─$ whoami
-Sri Sai Sujith Yalahmanchi
-
-┌──(sujith㉿developer-core)-[~]
-└─$ role
-Full-Stack Developer • AI Engineer • Agent Builder
-
-┌──(sujith㉿developer-core)-[~]
-└─$ education
-B.Tech — Computer Science & Engineering @ Amrita Vishwa Vidyapeetham
-
-┌──(sujith㉿developer-core)-[~]
-└─$ focus
-AI Agents • Agentic Workflows • Production RAG • Java Backend • Distributed Systems
-
-┌──(sujith㉿developer-core)-[~]
-└─$ building
-Autonomous multi-tool agents, high-throughput APIs, and interactive full-stack platforms
-
-┌──(sujith㉿developer-core)-[~]
-└─$ philosophy
-Build real systems → Master core mechanics → Optimize bottlenecks → Ship value
+```console
+$ focus
+Autonomous agents, retrieval and distributed systems
+$ building
+Multi-tool workflows, high-throughput APIs and 3D web apps
+$ cat philosophy.txt
+Build something real. Understand the mechanics.
+Measure the bottlenecks. Test the failure modes. Ship.
 ```
 
 </details>
 
-</td>
-</tr>
-</table>
-
-<!-- ================================================================= -->
-<!-- ABOUT ME                                                          -->
-<!-- ================================================================= -->
-
-## ⚡ About Me
-
-I am a **Computer Science & Engineering student at Amrita Vishwa Vidyapeetham** focused on the intersection of **Full-Stack Software Engineering**, **Java Backend Architecture**, and **Autonomous AI Systems**.
-
-- 🤖 **Agentic Systems & RAG:** Designing stateful multi-tool agents with LangGraph, cyclic self-correction loops, and dense FAISS vector retrieval systems grounded in authoritative datasets.
-- ⚙️ **Robust Backend Architectures:** Building scalable server-side systems with Java, Spring Boot, REST APIs, and high-performance Python FastAPI services.
-- 🌐 **Modern Full-Stack Applications:** Developing reactive, data-intensive web experiences with React, TypeScript, Tailwind CSS, and 3D WebGL visualizations with Three.js.
-- 🔬 **Systems & Problem Solving:** Deep algorithmic background spanning graph theory, memory-conscious data structures, OS concurrency (POSIX threads/IPC), and hardware integrations.
-
-I don't just consume abstractions — I build end-to-end architectures and ship working software.
-
-<!-- ================================================================= -->
-<!-- WHAT I'M BUILDING                                                 -->
-<!-- ================================================================= -->
 
 ## 🚀 What I'm Building
 
