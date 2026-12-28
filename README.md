@@ -246,7 +246,7 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### ⌨️ Languages
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,python,c,cpp,js,ts,haskell,matlab,bash,html,css&theme=dark&perline=6" alt="Languages" />
+  <img src="https://skillicons.dev/icons?i=java,python,c,cpp,js,ts,haskell,matlab,bash,html,css&theme=dark&perline=6" height="87" alt="Languages" />
 </p>
 <p align="center">
   <code>Java</code> &bull;
@@ -265,12 +265,11 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### 🎨 Frontend Frameworks & Libraries
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,vite,tailwind,threejs,redux,html,css&theme=dark&perline=8" alt="Frontend Stack" />
+  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,vite,tailwind,threejs,redux,html,css&theme=dark&perline=5" height="87" alt="Frontend Stack" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/framermotion.svg" width="48" height="48" alt="Framer Motion" title="Framer Motion" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/shadcnui.svg" width="48" height="48" alt="shadcn/ui" title="shadcn/ui" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/framermotion.svg" width="40" height="40" alt="Framer Motion" title="Framer Motion" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/shadcnui.svg" width="40" height="40" alt="shadcn/ui" title="shadcn/ui" />
 </p>
 <p align="center">
   <code>React 18/19</code> &bull;
@@ -289,10 +288,8 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### ⚙️ Backend Frameworks & Architectures
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,fastapi,nodejs,express,prisma,hibernate,graphql&theme=dark&perline=8" alt="Backend Stack" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/flask.svg" width="48" height="48" alt="Flask" title="Flask" />
+  <img src="https://skillicons.dev/icons?i=java,spring,fastapi,nodejs,express,prisma,hibernate,graphql&theme=dark&perline=8" height="40" alt="Backend Stack" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/flask.svg" width="40" height="40" alt="Flask" title="Flask" />
 </p>
 <p align="center">
   <code>Spring Boot</code> &bull;
@@ -311,12 +308,9 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### 🗄️ Databases & Storage
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,sqlite,supabase,redis,dynamodb&theme=dark&perline=7" alt="Databases" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="48" height="48" alt="DuckDB" title="DuckDB" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="48" height="48" alt="FAISS" title="FAISS" />
+  <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,sqlite,supabase,redis,dynamodb&theme=dark&perline=7" height="40" alt="Databases" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="40" height="40" alt="DuckDB" title="DuckDB" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="40" height="40" alt="FAISS" title="FAISS" />
 </p>
 <p align="center">
   <code>PostgreSQL</code> &bull;
@@ -334,26 +328,20 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### 🧠 AI, Agentic & Machine Learning Frameworks
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,tensorflow,opencv&theme=dark&perline=5" alt="AI & ML Frameworks" />
+  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,tensorflow,opencv&theme=dark&perline=5" height="40" alt="AI & ML Frameworks" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="48" height="48" alt="LangGraph" title="LangGraph" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langchain.svg" width="48" height="48" alt="LangChain" title="LangChain" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/huggingface.svg" width="48" height="48" alt="Hugging Face" title="Hugging Face" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="48" height="48" alt="Groq LPU" title="Groq" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="48" height="48" alt="FAISS" title="FAISS" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="48" height="48" alt="DuckDB" title="DuckDB" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/pandas.svg" width="48" height="48" alt="Pandas" title="Pandas" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/numpy.svg" width="48" height="48" alt="NumPy" title="NumPy" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/streamlit.svg" width="48" height="48" alt="Streamlit" title="Streamlit" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="40" height="40" alt="LangGraph" title="LangGraph" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langchain.svg" width="40" height="40" alt="LangChain" title="LangChain" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/huggingface.svg" width="40" height="40" alt="Hugging Face" title="Hugging Face" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="40" height="40" alt="Groq LPU" title="Groq" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="40" height="40" alt="FAISS" title="FAISS" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="40" height="40" alt="DuckDB" title="DuckDB" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/pandas.svg" width="40" height="40" alt="Pandas" title="Pandas" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/numpy.svg" width="40" height="40" alt="NumPy" title="NumPy" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/streamlit.svg" width="40" height="40" alt="Streamlit" title="Streamlit" />
 </p>
 <p align="center">
   <code>LangGraph</code> &bull;
@@ -383,14 +371,10 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### ☁️ DevOps, Cloud & Networking
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,aws,linux,ubuntu,windows&theme=dark&perline=8" alt="DevOps, Cloud & OS" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/vercel.svg" width="48" height="48" alt="Vercel" title="Vercel" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/render.svg" width="48" height="48" alt="Render" title="Render" />
-  &nbsp;
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/wireshark.svg" width="48" height="48" alt="Wireshark" title="Wireshark" />
+  <img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,aws,linux,ubuntu,windows&theme=dark&perline=8" height="40" alt="DevOps, Cloud & OS" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/vercel.svg" width="40" height="40" alt="Vercel" title="Vercel" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/render.svg" width="40" height="40" alt="Render" title="Render" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/wireshark.svg" width="40" height="40" alt="Wireshark" title="Wireshark" />
 </p>
 <p align="center">
   <code>Git</code> &bull;
@@ -411,10 +395,8 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 
 ### 🔌 Hardware, IDEs & AI-Native Tools
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=arduino,figma,postman,vscode,idea,eclipse&theme=dark&perline=6" alt="Tools & Hardware" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/cursor.svg" width="48" height="48" alt="Cursor" title="Cursor" />
+  <img src="https://skillicons.dev/icons?i=arduino,figma,postman,vscode,idea,eclipse&theme=dark&perline=6" height="40" alt="Tools & Hardware" />
+  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/cursor.svg" width="40" height="40" alt="Cursor" title="Cursor" />
 </p>
 <p align="center">
   <code>Arduino</code> &bull;
