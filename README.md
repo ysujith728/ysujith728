@@ -3,56 +3,47 @@
 <!-- High-Impact Developer Portfolio • Terminal Aesthetic • Dark Mode  -->
 <!-- ================================================================= -->
 
-<div align="center">
+<!-- Status / Workspace Identifier -->
+<p align="center">
+  <a href="https://github.com/ysujith728">
+    <img height="24" src="https://img.shields.io/badge/DEVELOPER_OS-v2.6_ACTIVE-00f2fe?style=for-the-badge&logo=powershell&logoColor=black&labelColor=0d1117" alt="Developer OS Status" />
+  </a>
+  <a href="https://github.com/ysujith728?tab=repositories">
+    <img height="24" src="https://img.shields.io/badge/STATUS-SHIPPING_AGENTIC_SYSTEMS-10b981?style=for-the-badge&logo=git&logoColor=white&labelColor=0d1117" alt="Current Status" />
+  </a>
+  <a href="mailto:yalahmanchi.sujith@gmail.com">
+    <img height="24" src="https://img.shields.io/badge/OPEN_TO-COLLABORATIONS-8b5cf6?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d1117" alt="Open to Collaboration" />
+  </a>
+</p>
 
-  <!-- Status / Workspace Identifier -->
-  <p align="center">
-    <a href="https://github.com/ysujith728">
-      <img src="https://img.shields.io/badge/DEVELOPER_OS-v2.6_ACTIVE-00f2fe?style=for-the-badge&logo=powershell&logoColor=black&labelColor=0d1117" alt="Developer OS Status" />
-    </a>
-    <a href="https://github.com/ysujith728?tab=repositories">
-      <img src="https://img.shields.io/badge/STATUS-SHIPPING_AGENTIC_SYSTEMS-10b981?style=for-the-badge&logo=git&logoColor=white&labelColor=0d1117" alt="Current Status" />
-    </a>
-    <a href="mailto:yalahmanchi.sujith@gmail.com">
-      <img src="https://img.shields.io/badge/OPEN_TO-COLLABORATIONS-8b5cf6?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d1117" alt="Open to Collaboration" />
-    </a>
-  </p>
+<!-- Hero Header -->
+<p align="center">
+  <img src="./assets/hero-name.svg" alt="Hi, I'm Sujith" width="680" />
+</p>
 
-  <br>
+<!-- Animated Typing Section (dead-center, same content) -->
+<p align="center">
+  <a href="https://github.com/ysujith728">
+    <img
+      src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=19&duration=2500&pause=1000&color=00F2FE&center=true&vCenter=true&multiline=false&width=820&height=36&lines=Full-Stack+Developer+%E2%80%A2+AI+Engineer+%E2%80%A2+Agent+Builder;Building+Autonomous+AI+Agents+%26+Multi-Tool+Workflows;Engineering+Production+RAG+%26+LLM+Applications;Architecting+Robust+Java+Backends+%26+Scalable+APIs;Designing+Interactive+Full-Stack+%26+Intelligent+Web+Apps;Always+Building.+Always+Learning."
+      alt="Typing SVG Banner"
+    />
+  </a>
+</p>
 
-  <!-- Hero Header -->
-  <p align="center">
-    <img src="./assets/hero-name.svg" alt="Hi, I'm Sujith" width="680" />
-  </p>
+<!-- Hero Action Links -->
+<p align="center">
+  <a href="https://github.com/ysujith728" target="_blank">
+    <img height="24" src="https://img.shields.io/badge/GitHub-ysujith728-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+  </a>
+  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217" target="_blank">
+    <img height="24" src="https://img.shields.io/badge/LinkedIn-Sri%20Sai%20Sujith-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
+  </a>
+  <a href="mailto:yalahmanchi.sujith@gmail.com">
+    <img height="24" src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Contact" />
+  </a>
+</p>
 
-  <!-- Animated Typing Section (dead-center, same content) -->
-  <p align="center">
-    <a href="https://github.com/ysujith728">
-      <img
-        src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=19&duration=2500&pause=1000&color=00F2FE&center=true&vCenter=true&multiline=false&width=820&height=36&lines=Full-Stack+Developer+%E2%80%A2+AI+Engineer+%E2%80%A2+Agent+Builder;Building+Autonomous+AI+Agents+%26+Multi-Tool+Workflows;Engineering+Production+RAG+%26+LLM+Applications;Architecting+Robust+Java+Backends+%26+Scalable+APIs;Designing+Interactive+Full-Stack+%26+Intelligent+Web+Apps;Always+Building.+Always+Learning."
-        alt="Typing SVG Banner"
-      />
-    </a>
-  </p>
-
-  <!-- Hero Action Links -->
-  <p align="center">
-    <a href="https://github.com/ysujith728" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-ysujith728-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
-    </a>
-    &nbsp;
-    <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217" target="_blank">
-      <img src="https://img.shields.io/badge/LinkedIn-Sri%20Sai%20Sujith-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
-    </a>
-    &nbsp;
-    <a href="mailto:yalahmanchi.sujith@gmail.com">
-      <img src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Contact" />
-    </a>
-  </p>
-
-</div>
-
-<br>
 
 <!-- ================================================================= -->
 <!-- DYNAMIC COMMAND SHELL                                             -->
@@ -787,15 +778,13 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
 
 <p align="center">
   <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Sri%20Sai%20Sujith-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img height="24" src="https://img.shields.io/badge/LinkedIn-Sri%20Sai%20Sujith-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
-  &nbsp;&nbsp;
   <a href="https://github.com/ysujith728" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-ysujith728-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+    <img height="24" src="https://img.shields.io/badge/GitHub-ysujith728-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
-  &nbsp;&nbsp;
   <a href="mailto:yalahmanchi.sujith@gmail.com">
-    <img src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    <img height="24" src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
 
