@@ -3,20 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ysujith728"><img src="./assets/github.svg" width="27%" alt="GitHub · ysujith728"></a>
-  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217"><img src="./assets/linkedin.svg" width="27%" alt="LinkedIn · Sri Sai Sujith Yalahmanchi"></a>
-  <a href="mailto:yalahmanchi.sujith@gmail.com"><img src="./assets/email.svg" width="27%" alt="Email Sujith"></a>
+  <a href="https://github.com/ysujith728"><img src="./assets/github.svg" width="22%" alt="GitHub · ysujith728"></a> &nbsp;
+  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217"><img src="./assets/linkedin.svg" width="22%" alt="LinkedIn · Sri Sai Sujith Yalahmanchi"></a> &nbsp;
+  <a href="mailto:yalahmanchi.sujith@gmail.com"><img src="./assets/email.svg" width="22%" alt="Email Sujith"></a>
 </p>
 
 <p align="center">
   <b>B.Tech in Computer Science and Engineering</b><br>
-  Amrita Vishwa Vidyapeetham &nbsp; · &nbsp; Open to collaboration
+  Amrita Vishwa Vidyapeetham
 </p>
 
-I’m **Sri Sai Sujith Yalahmanchi**. I build AI agents, Java backends and interactive web apps. I’m especially interested in how software turns messy inputs into decisions you can check, whether those inputs are taxi records, text on a street sign or a stack of research papers.
+I’m **Sri Sai Sujith Yalahmanchi**. I build AI agents, Java backends and interactive web apps. My projects explore how software can make sense of messy data, from millions of taxi trips to a sign glimpsed by a moving robot.
 
 <details>
 <summary><samp>sujith@developer-core ~ $ whoami</samp></summary>
+
+<img src="./assets/terminal.svg" width="100%" alt="Sri Sai Sujith Yalahmanchi · Building autonomous agents and full-stack applications">
 
 ```console
 $ focus
@@ -32,7 +34,7 @@ Measure the bottlenecks. Test the failure modes. Ship.
 
 ## Featured projects
 
-### [NYC Taxi Insight Agent](https://github.com/ysujith728/nyc-taxi-insight-agent)
+### <img src="./assets/route.svg" width="28" align="absmiddle" alt=""> &nbsp;[NYC Taxi Insight Agent](https://github.com/ysujith728/nyc-taxi-insight-agent)
 
 *Which pickup zone had the most trips, and what does its location code mean?*
 
@@ -40,19 +42,19 @@ I built an agent that can answer both halves of that question. It runs SQL over 
 
 `LangGraph` `DuckDB` `FAISS` `FastAPI` `Groq`
 
-### [GlobeRadio](https://github.com/ysujith728/GlobeRadio)
+### <img src="./assets/globe.svg" width="28" align="absmiddle" alt=""> &nbsp;[GlobeRadio](https://github.com/ysujith728/GlobeRadio)
 
 Spin a 3D globe, pick a country and tune in to one of **30,000+ radio stations**. I connected the WebGL interface to a Node.js backend that stores favorites and listening history and supports two-factor authentication.
 
 `TypeScript` `React` `Three.js` `Express` `Prisma` `SQLite`
 
-### [LP-SLAM-TECC](https://github.com/ysujith728/LP-SLAM-TECC)
+### <img src="./assets/scan.svg" width="28" align="absmiddle" alt=""> &nbsp;[LP-SLAM-TECC](https://github.com/ysujith728/LP-SLAM-TECC)
 
 A sign can tell a robot what a room is for. I combined scene-text recognition with robotic mapping so the robot can read signs, correct OCR errors and attach searchable labels to locations.
 
 `Python` `EasyOCR` `OpenCV` `FAISS` `Sentence Transformers`
 
-### [SafeRoute-CDS](https://github.com/ysujith728/SafeRoute-CDS)
+### <img src="./assets/shield.svg" width="28" align="absmiddle" alt=""> &nbsp;[SafeRoute-CDS](https://github.com/ysujith728/SafeRoute-CDS)
 
 I built a clinical decision support prototype that checks individual claims against retrieved passages. It revises unsupported claims and uses a threshold calibrated with split conformal prediction to decide when to withhold an answer.
 
@@ -133,7 +135,7 @@ I built a clinical decision support prototype that checks individual claims agai
 </p>
 <p align="center">
   <a href="https://github.com/ysujith728?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ysujith728&amp;theme=tokyonight" width="40%" alt="Repositories by primary language"></a>
-  <a href="https://github.com/ysujith728"><img src="https://streak-stats.demolab.com/?user=ysujith728&amp;theme=tokyonight&amp;hide_border=true&amp;background=1a1b27&amp;ring=6ef4e0&amp;fire=b59bff&amp;currStreakLabel=6ef4e0" width="58.24%" alt="Total contributions, current streak and longest streak"></a>
+  <a href="https://github.com/ysujith728"><img src="https://streak-stats.demolab.com/?user=ysujith728&amp;theme=tokyonight&amp;hide_border=true&amp;background=1a1b27&amp;ring=6ef4e0&amp;fire=b59bff&amp;currStreakLabel=6ef4e0" width="58%" alt="Total contributions, current streak and longest streak"></a>
 </p>
 
 ## Education and interests
