@@ -44,7 +44,6 @@
   </a>
 </p>
 
-
 <!-- ================================================================= -->
 <!-- DYNAMIC COMMAND SHELL                                             -->
 <!-- ================================================================= -->
@@ -55,8 +54,8 @@
 
 <!-- Terminal Window Top Bar -->
 <div align="left" style="font-family: 'Fira Code', monospace; font-size: 13px; color: #64748b; margin-bottom: 12px;">
-  <span style="color:#ef4444; font-size: 14px;">●</span>&nbsp;
-  <span style="color:#f59e0b; font-size: 14px;">●</span>&nbsp;
+  <span style="color:#ef4444; font-size: 14px;">●</span>
+  <span style="color:#f59e0b; font-size: 14px;">●</span>
   <span style="color:#10b981; font-size: 14px;">●</span>&nbsp;&nbsp;&nbsp;
   <b style="color:#94a3b8;">zsh — sujith@developer-core: ~/workspace (active)</b>
 </div>
@@ -105,8 +104,6 @@ Build real systems → Master core mechanics → Optimize bottlenecks → Ship v
 </tr>
 </table>
 
-<br>
-
 <!-- ================================================================= -->
 <!-- ABOUT ME                                                          -->
 <!-- ================================================================= -->
@@ -121,8 +118,6 @@ I am a **Computer Science & Engineering student at Amrita Vishwa Vidyapeetham** 
 - 🔬 **Systems & Problem Solving:** Deep algorithmic background spanning graph theory, memory-conscious data structures, OS concurrency (POSIX threads/IPC), and hardware integrations.
 
 I don't just consume abstractions — I build end-to-end architectures and ship working software.
-
-<br>
 
 <!-- ================================================================= -->
 <!-- WHAT I'M BUILDING                                                 -->
@@ -173,8 +168,6 @@ Robotic scene-text SLAM pipelines combining EasyOCR + semantic mapping, and algo
 </tr>
 </table>
 
-<br>
-
 <!-- ================================================================= -->
 <!-- SIGNATURE SECTION: BUILDING AGENTS                                -->
 <!-- ================================================================= -->
@@ -201,7 +194,7 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
                         │   • Plan & ReAct Loop         │
                         │   • Conversational Memory     │
                         └───────┬───────────────┬───────┘
-                                │                │
+                                │               │
                 ┌───────────────┘               └───────────────┐
                 ▼                                               ▼
    ┌─────────────────────────┐                     ┌─────────────────────────┐
@@ -235,8 +228,6 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
 | `Groq LPU (Llama 3)` &bull; `Python` | `Zone Lookup` &bull; `External APIs` | `Parquet Data Stores` | `Split Conformal Abstention` |
 
 </div>
-
-<br>
 
 <!-- ================================================================= -->
 <!-- TECH STACK — UNIFIED ROUNDED DARK ICON SYSTEM                     -->
@@ -409,8 +400,6 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
   <code>Google Antigravity</code> &bull;
   <code>Model Context Protocol (MCP)</code>
 </p>
-
-<br>
 
 <!-- ================================================================= -->
 <!-- FEATURED PROJECTS                                                 -->
@@ -594,8 +583,6 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
 
 </table>
 
-<br>
-
 <!-- ================================================================= -->
 <!-- ENGINEERING DOMAINS                                               -->
 <!-- ================================================================= -->
@@ -633,8 +620,6 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
 </tr>
 </table>
 
-<br>
-
 <!-- ================================================================= -->
 <!-- GITHUB ANALYTICS & ACTIVITY                                       -->
 <!-- ================================================================= -->
@@ -664,8 +649,6 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
 
 </div>
 
-<br>
-
 <!-- ================================================================= -->
 <!-- EDUCATION                                                         -->
 <!-- ================================================================= -->
@@ -684,8 +667,6 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
 </td>
 </tr>
 </table>
-
-<br>
 
 <!-- ================================================================= -->
 <!-- DEVELOPER PHILOSOPHY                                              -->
@@ -720,8 +701,6 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
 </tr>
 </table>
 
-<br>
-
 <!-- ================================================================= -->
 <!-- CONNECT WITH ME                                                   -->
 <!-- ================================================================= -->
@@ -743,8 +722,6 @@ Enterprise logistics simulation modeling autonomous drone fleet scheduling. Leve
     <img height="24" src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
-
-<br>
 
 <!-- ================================================================= -->
 <!-- FOOTER                                                            -->
