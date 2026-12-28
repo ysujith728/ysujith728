@@ -191,7 +191,7 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
                                   [ User Query ]
                                         ▼
                         ┌───────────────────────────────┐
-                        │   FASTAPI ASYNC GATEWAY       │
+                        │     FASTAPI ASYNC GATEWAY     │
                         └───────────────┬───────────────┘
                                         │
                                         ▼
@@ -201,21 +201,21 @@ Agentic AI is more than prompting — it is about **state orchestration, reliabl
                         │   • Plan & ReAct Loop         │
                         │   • Conversational Memory     │
                         └───────┬───────────────┬───────┘
-                                │               │
-                ┌───────────────┘               └──────────────┐
-                ▼                                              ▼
-   ┌─────────────────────────┐                    ┌─────────────────────────┐
-   │    ANALYTICS & SQL      │                    │    SEMANTIC RETRIEVAL   │
-   │  • DuckDB In-Memory     │                    │  • FAISS Vector Store   │
-   │  • Parquet Data Lake    │                    │  • Sentence Embeddings  │
-   │  • Dynamic Query Exec   │                    │  • Domain Document RAG  │
-   └────────────┬────────────┘                    └────────────┬────────────┘
-                │                                              │
-                └───────────────────────┬──────────────────────┘
+                                │                │
+                ┌───────────────┘               └───────────────┐
+                ▼                                               ▼
+   ┌─────────────────────────┐                     ┌─────────────────────────┐
+   │     ANALYTICS & SQL     │                     │    SEMANTIC RETRIEVAL   │
+   │  • DuckDB In-Memory     │                     │  • FAISS Vector Store   │
+   │  • Parquet Data Lake    │                     │  • Sentence Embeddings  │
+   │  • Dynamic Query Exec   │                     │  • Domain Document RAG  │
+   └────────────┬────────────┘                     └────────────┬────────────┘
+                │                                               │
+                └───────────────────────┬───────────────────────┘
                                         │
                                         ▼
                         ┌───────────────────────────────┐
-                        │    SAFETY & VERIFICATION      │
+                        │     SAFETY & VERIFICATION     │
                         │  • Factual Claim Checking     │
                         │  • Cyclic Self-Correction     │
                         │  • Conformal Abstention Gate  │
