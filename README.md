@@ -30,7 +30,6 @@ Measure the bottlenecks. Test the failure modes. Ship.
 
 </details>
 
-
 ## Featured projects
 
 ### [NYC Taxi Insight Agent](https://github.com/ysujith728/nyc-taxi-insight-agent)
@@ -85,287 +84,81 @@ I built a clinical decision support prototype that checks individual claims agai
 
 </details>
 
-
-## 💻 Tech Stack
-
-### ⌨️ Languages
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,python,c,cpp,js,ts,haskell,matlab,bash,html,css&theme=dark&perline=6" height="87" alt="Languages" />
-</p>
-<p align="center">
-  <code>Java</code> &bull;
-  <code>Python</code> &bull;
-  <code>C / C++</code> &bull;
-  <code>TypeScript</code> &bull;
-  <code>JavaScript</code> &bull;
-  <code>SQL</code> &bull;
-  <code>Haskell</code> &bull;
-  <code>MATLAB</code> &bull;
-  <code>Bash</code> &bull;
-  <code>HTML5 / CSS3</code>
-</p>
-
----
-
-### 🎨 Frontend Frameworks & Libraries
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,vite,tailwind,threejs,redux,html,css&theme=dark&perline=5" height="87" alt="Frontend Stack" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/framermotion.svg" width="40" height="40" alt="Framer Motion" title="Framer Motion" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/shadcnui.svg" width="40" height="40" alt="shadcn/ui" title="shadcn/ui" />
-</p>
-<p align="center">
-  <code>React 18/19</code> &bull;
-  <code>Next.js</code> &bull;
-  <code>TypeScript</code> &bull;
-  <code>JavaScript</code> &bull;
-  <code>Vite</code> &bull;
-  <code>Tailwind CSS</code> &bull;
-  <code>Three.js (3D WebGL)</code> &bull;
-  <code>Redux</code> &bull;
-  <code>Framer Motion</code> &bull;
-  <code>shadcn/ui</code>
-</p>
-
----
-
-### ⚙️ Backend Frameworks & Architectures
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,fastapi,nodejs,express,prisma,hibernate,graphql&theme=dark&perline=8" height="40" alt="Backend Stack" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/flask.svg" width="40" height="40" alt="Flask" title="Flask" />
-</p>
-<p align="center">
-  <code>Spring Boot</code> &bull;
-  <code>FastAPI</code> &bull;
-  <code>Node.js</code> &bull;
-  <code>Express.js</code> &bull;
-  <code>Prisma ORM</code> &bull;
-  <code>Hibernate / JPA</code> &bull;
-  <code>GraphQL</code> &bull;
-  <code>Flask</code> &bull;
-  <code>RESTful APIs</code> &bull;
-  <code>Uvicorn</code>
-</p>
-
----
-
-### 🗄️ Databases & Storage
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,sqlite,supabase,redis,dynamodb&theme=dark&perline=7" height="40" alt="Databases" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="40" height="40" alt="DuckDB" title="DuckDB" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="40" height="40" alt="FAISS" title="FAISS" />
-</p>
-<p align="center">
-  <code>PostgreSQL</code> &bull;
-  <code>MySQL</code> &bull;
-  <code>MongoDB</code> &bull;
-  <code>SQLite</code> &bull;
-  <code>Supabase</code> &bull;
-  <code>Redis</code> &bull;
-  <code>DynamoDB</code> &bull;
-  <code>DuckDB (In-Memory OLAP)</code> &bull;
-  <code>FAISS (Vector Index)</code>
-</p>
-
----
-
-### 🧠 AI, Agentic & Machine Learning Frameworks
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,tensorflow,opencv&theme=dark&perline=5" height="40" alt="AI & ML Frameworks" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langgraph.svg" width="40" height="40" alt="LangGraph" title="LangGraph" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/langchain.svg" width="40" height="40" alt="LangChain" title="LangChain" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/huggingface.svg" width="40" height="40" alt="Hugging Face" title="Hugging Face" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/groq.svg" width="40" height="40" alt="Groq LPU" title="Groq" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/faiss.svg" width="40" height="40" alt="FAISS" title="FAISS" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/duckdb.svg" width="40" height="40" alt="DuckDB" title="DuckDB" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/pandas.svg" width="40" height="40" alt="Pandas" title="Pandas" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/numpy.svg" width="40" height="40" alt="NumPy" title="NumPy" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/streamlit.svg" width="40" height="40" alt="Streamlit" title="Streamlit" />
-</p>
-<p align="center">
-  <code>LangGraph</code> &bull;
-  <code>LangChain</code> &bull;
-  <code>PyTorch</code> &bull;
-  <code>Scikit-Learn</code> &bull;
-  <code>TensorFlow</code> &bull;
-  <code>OpenCV</code> &bull;
-  <code>Hugging Face</code> &bull;
-  <code>Groq LPU API</code> &bull;
-  <code>Sentence Transformers</code> &bull;
-  <code>Pandas</code> &bull;
-  <code>NumPy</code> &bull;
-  <code>Streamlit</code>
-</p>
-<p align="center">
-  <code>Agentic RAG</code> &bull;
-  <code>Cyclic Claim Correction</code> &bull;
-  <code>Split Conformal Prediction</code> &bull;
-  <code>QLoRA Fine-Tuning</code> &bull;
-  <code>Dense Semantic Search</code> &bull;
-  <code>EasyOCR</code> &bull;
-  <code>Computer Vision</code>
-</p>
-
----
-
-### ☁️ DevOps, Cloud & Networking
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,aws,linux,ubuntu,windows&theme=dark&perline=8" height="40" alt="DevOps, Cloud & OS" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/vercel.svg" width="40" height="40" alt="Vercel" title="Vercel" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/render.svg" width="40" height="40" alt="Render" title="Render" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/wireshark.svg" width="40" height="40" alt="Wireshark" title="Wireshark" />
-</p>
-<p align="center">
-  <code>Git</code> &bull;
-  <code>GitHub</code> &bull;
-  <code>GitHub Actions</code> &bull;
-  <code>Docker</code> &bull;
-  <code>AWS</code> &bull;
-  <code>Vercel</code> &bull;
-  <code>Render</code> &bull;
-  <code>Linux</code> &bull;
-  <code>Ubuntu</code> &bull;
-  <code>Windows</code> &bull;
-  <code>Wireshark</code> &bull;
-  <code>TCP/IP Sockets</code>
-</p>
-
----
-
-### 🔌 Hardware, IDEs & AI-Native Tools
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=arduino,figma,postman,vscode,idea,eclipse&theme=dark&perline=6" height="40" alt="Tools & Hardware" />
-  <img src="https://raw.githubusercontent.com/ysujith728/ysujith728/main/assets/icons/cursor.svg" width="40" height="40" alt="Cursor" title="Cursor" />
-</p>
-<p align="center">
-  <code>Arduino</code> &bull;
-  <code>Figma</code> &bull;
-  <code>Postman</code> &bull;
-  <code>VS Code</code> &bull;
-  <code>IntelliJ IDEA</code> &bull;
-  <code>Eclipse</code> &bull;
-  <code>Cursor</code> &bull;
-  <code>Google Antigravity</code> &bull;
-  <code>Model Context Protocol (MCP)</code>
-</p>
-
-<!-- ================================================================= -->
-<!-- FEATURED PROJECTS                                                 -->
-<!-- ================================================================= -->
-
-
-
-## 📊 GitHub Analytics & Activity
-
-<div align="center">
-
-  <!-- 3D Isometric Commit City Contribution Skyline (auto-updated daily via GitHub Actions) -->
-  <p align="center">
-    <a href="https://github.com/ysujith728">
-      <img
-        src="./assets/contribution-animation.svg?v=2"
-        alt="3D Isometric Commit City Contribution Skyline"
-        width="100%"
-      />
-    </a>
-  </p>
-
-  <p align="center">
-    <a href="https://github.com/ysujith728"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ysujith728&theme=tokyonight" alt="GitHub Profile Overview" width="66%" /></a>
-    <a href="https://github.com/ysujith728"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ysujith728&theme=tokyonight" alt="Repositories per Language" width="32%" /></a>
-  </p>
-  <p align="center">
-    <a href="https://github.com/ysujith728"><img src="https://streak-stats.demolab.com/?user=ysujith728&theme=tokyonight&hide_border=true&background=0d1117&ring=00f2fe&fire=4facfe&currStreakLabel=00f2fe" alt="GitHub Contribution Streak" width="495" /></a>
-  </p>
-
-</div>
-
-<!-- ================================================================= -->
-<!-- EDUCATION                                                         -->
-<!-- ================================================================= -->
-
-## 🎓 Education
-
-<table width="100%">
-<tr>
-<td bgcolor="#090d16" style="border: 1px solid #1e293b; border-radius: 10px; padding: 18px 24px;">
-
-### 🏛️ Amrita Vishwa Vidyapeetham
-**Bachelor of Technology (B.Tech) — Computer Science & Engineering**
-- **Core Coursework:** Data Structures & Algorithms, Object-Oriented Programming (Java), Operating Systems & Concurrency, Database Management Systems, Computer Networks, Natural Language Processing, Machine Learning, Systems Programming.
-- **Academic Focus:** Scalable Distributed Backend Systems, Autonomous Agentic AI, Information Retrieval & SLAM.
-
-</td>
-</tr>
-</table>
-
-<!-- ================================================================= -->
-<!-- DEVELOPER PHILOSOPHY                                              -->
-<!-- ================================================================= -->
-
-## 💡 Developer Philosophy
-
-<table width="100%">
-<tr>
-<td bgcolor="#090d16" style="border: 1px solid #1e293b; border-radius: 10px; padding: 18px 24px;">
-
-```bash
-┌──(sujith㉿engineering-core)-[~/core]
-└─$ cat philosophy.txt
-
-[01] BUILD REAL THINGS
-     Software is validated by execution, not by speculation. Write code that runs.
-
-[02] UNDERSTAND THE MECHANICS
-     Never be satisfied with high-level abstractions alone. Understand how the memory,
-     the database engine, the network sockets, and the LLM inference loops function underneath.
-
-[03] ARCHITECT FOR RESILIENCE
-     Systems fail at the seams. Validate inputs, calibrate confidence gates, handle
-     concurrency cleanly, and design modular state machines.
-
-[04] CONTINUOUS ITERATION
-     Build → Measure → Learn → Refactor → Ship.
-```
-
-</td>
-</tr>
-</table>
-
-<!-- ================================================================= -->
-<!-- CONNECT WITH ME                                                   -->
-<!-- ================================================================= -->
-
-## 📫 Connect With Me
+## Technical toolkit
 
 <p align="center">
-  Looking to collaborate on agentic AI systems, scalable backend architectures, or open-source software? Let's connect.
+  <b>Languages</b><br>
+  <img src="https://skillicons.dev/icons?i=java,python,c,cpp,ts,js&amp;theme=dark" width="274" alt="Languages">
+  <br><sub>Java · Python · C · C++ · TypeScript · JavaScript</sub>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217" target="_blank">
-    <img height="24" src="https://img.shields.io/badge/LinkedIn-Sri%20Sai%20Sujith-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://github.com/ysujith728" target="_blank">
-    <img height="24" src="https://img.shields.io/badge/GitHub-ysujith728-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="mailto:yalahmanchi.sujith@gmail.com">
-    <img height="24" src="https://img.shields.io/badge/Email-yalahmanchi.sujith%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
+  <b>AI &amp; data</b><br>
+  <img src="./assets/icons/langgraph.svg" width="40" alt="LangGraph">&nbsp;&nbsp;<img src="./assets/icons/langchain.svg" width="40" alt="LangChain">&nbsp;&nbsp;<img src="./assets/icons/huggingface.svg" width="40" alt="Hugging Face">&nbsp;&nbsp;<img src="./assets/icons/groq.svg" width="40" alt="Groq">&nbsp;&nbsp;<img src="./assets/icons/faiss.svg" width="40" alt="FAISS">&nbsp;&nbsp;<img src="./assets/icons/duckdb.svg" width="40" alt="DuckDB">
+  <br><sub>LangGraph · LangChain · Hugging Face · Groq · FAISS · DuckDB</sub>
 </p>
 
-<!-- ================================================================= -->
-<!-- FOOTER                                                            -->
-<!-- ================================================================= -->
+<p align="center">
+  <b>Backend</b><br>
+  <img src="https://skillicons.dev/icons?i=spring,fastapi,nodejs,express,hibernate,prisma&amp;theme=dark" width="274" alt="Backend">
+  <br><sub>Spring Boot · FastAPI · Node.js · Express · Hibernate · Prisma</sub>
+</p>
 
-<div align="center">
-  <hr style="border: 0; height: 1px; background: #1e293b;">
-  <p align="center">
-    <sub>⚡ <i>Engineered with curiosity, precision, and clean code &bull; <b>Sri Sai Sujith</b> &bull; Always building. Always learning.</i> ⚡</sub>
-  </p>
-</div>
+<p align="center">
+  <b>Frontend</b><br>
+  <img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,threejs,redux&amp;theme=dark" width="274" alt="Frontend">
+  <br><sub>React · Next.js · Vite · Tailwind CSS · Three.js · Redux</sub>
+</p>
+
+<details>
+<summary><b>More languages, infrastructure and tools</b></summary>
+
+- **Languages and web** · SQL, Haskell, MATLAB, Bash, HTML5, CSS3, WebGL, Framer Motion, shadcn/ui
+- **APIs and identity** · REST, GraphQL, JPA, Flask, Uvicorn, JWT, TOTP
+- **Storage** · PostgreSQL, MySQL, MongoDB, SQLite, Supabase, Redis, DynamoDB, Parquet
+- **Machine learning** · PyTorch, TensorFlow, scikit-learn, OpenCV, Pandas, NumPy, Streamlit, EasyOCR, QLoRA, Sentence Transformers
+- **Cloud and systems** · Git, GitHub Actions, Docker, AWS, Vercel, Render, Linux, Ubuntu, Windows, Wireshark, TCP/IP
+- **Developer tools** · Arduino, Figma, Postman, VS Code, IntelliJ IDEA, Eclipse, Cursor, Google Antigravity, Model Context Protocol (MCP)
+
+</details>
+
+## GitHub activity
+
+<p align="center">
+  <a href="https://github.com/ysujith728"><img src="./assets/contribution-animation.svg" width="100%" alt="Commit City · my GitHub contributions as an animated skyline"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ysujith728"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ysujith728&amp;theme=tokyonight" width="100%" alt="GitHub activity and contribution history"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/ysujith728?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ysujith728&amp;theme=tokyonight" width="40%" alt="Repositories by primary language"></a>
+  <a href="https://github.com/ysujith728"><img src="https://streak-stats.demolab.com/?user=ysujith728&amp;theme=tokyonight&amp;hide_border=true&amp;background=1a1b27&amp;ring=6ef4e0&amp;fire=b59bff&amp;currStreakLabel=6ef4e0" width="58.24%" alt="Total contributions, current streak and longest streak"></a>
+</p>
+
+## Education and interests
+
+I’m studying **Computer Science and Engineering at Amrita Vishwa Vidyapeetham**. My coursework spans algorithms, object-oriented programming in Java, operating systems, databases, networks, natural language processing and machine learning.
+
+I like tracing what happens beneath an API call. That curiosity has taken me from POSIX threads and interprocess communication in C to network quality of service, Arduino robots and distributed systems.
+
+<details>
+<summary><b>How I work</b></summary>
+
+1. Build one complete path from input to output.
+2. Trace the request through memory, sockets, database queries and model inference.
+3. Test what happens with invalid input, concurrent requests and missing evidence.
+4. Measure, refactor and ship the next version.
+
+</details>
+
+## Get in touch
+
+I’m open to collaborations on AI agents, Java backends and open-source tools. Send me a repository or a problem you’re working on.
+
+<p align="center">
+  <a href="mailto:yalahmanchi.sujith@gmail.com"><b>yalahmanchi.sujith@gmail.com</b></a><br>
+  <a href="https://www.linkedin.com/in/sri-sai-sujith-yalahmanchi-3bb826217">LinkedIn</a> &nbsp; · &nbsp; <a href="https://github.com/ysujith728">GitHub</a>
+</p>
+
+<p align="center"><sub>Sri Sai Sujith Yalahmanchi &nbsp; · &nbsp; Always building. Always learning.</sub></p>
