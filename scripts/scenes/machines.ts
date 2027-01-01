@@ -6,7 +6,8 @@ import { EDGE, GAP, LOOP, PANELS, TOOLS, spectrum, type Mode } from "./plan";
 import { BACK, COS, K, SPEED, Track, World, at, clamp, ease, gloss, light, mix, mod, route, type Ball, type P3 } from "./world";
 
 type Draw = (c: CanvasRenderingContext2D, t: number) => void;
-const NAME_COLOR = "#4f94ff"; // the name keeps to one quiet tone
+export const PAPER = "#ffc629", NAME_COLOR = "#000000"; // the name is black tape on yellow, as in the line follower
+export const sheet = (H: number) => H - 64; // where the yellow ends
 const OFF = 30; // how far the tube stands off the wall
 const ends = (id: string, mode: Mode, W: number, H: number) => { const e = EDGE[mode], R = W - e; return ({ hero: [0, R], globeradio: [R, e], "nyc-taxi-insight-agent": [e, R], "medix-ai": [R, e], "orbit-edge-x": [e, R], tools: [R, mode === "wide" ? W / 2 : e], contact: [mode === "wide" ? 872 : 520, 0] } as Record<string, number[]>)[id]; };
 
@@ -20,9 +21,10 @@ function nameTrack(mode: Mode, W: number, H: number) {
   return { points: [...lead, ...smooth.map(([x, y], i) => [x, y, z[i]] as P3), ...tail], size, px };
 }
 function hero(w: World, main: Track, mode: Mode): Draw {
-  const { size, px } = nameTrack(mode, w.W, w.H); const r = w.radius;
-  for (const u of [[3.62, 1.52], [4.46, 1.52]] as [number, number][]) { const [x, y] = px(u), color = NAME_COLOR; w.ball(x, y, OFF, r * 1.5, gloss(color, { emissive: color, emissiveIntensity: .06 })); }
-  const a = px([5.08, 1.34]), b = px([5.95, 1.42]); w.tube(new Track(route([[a[0], a[1], OFF + 34], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, OFF + 34], [b[0], b[1], OFF + 34]], 5)), () => NAME_COLOR, { glass: .5 }); for (const [x, y] of [a, b]) w.ball(x, y, OFF + 34, r * 1.02, gloss(NAME_COLOR, { emissive: NAME_COLOR, emissiveIntensity: .05 })); void size; return () => {};
+  const { size, px } = nameTrack(mode, w.W, w.H), r = w.radius, [x0, y0] = [0, -60], x1 = w.W, y1 = sheet(w.H), round = 34, shape = new THREE.Shape(), corner = (x: number, y: number) => { const p = at([x, y, 0]); return [p.x, p.y] as [number, number]; };
+  shape.moveTo(...corner(x0, y0)); shape.lineTo(...corner(x1, y0)); shape.lineTo(...corner(x1, y1 - round)); shape.quadraticCurveTo(...corner(x1, y1), ...corner(x1 - round, y1)); shape.lineTo(...corner(x0 + round, y1)); shape.quadraticCurveTo(...corner(x0, y1), ...corner(x0, y1 - round)); shape.closePath(); const paper = new THREE.Mesh(new THREE.ShapeGeometry(shape, 24), new THREE.MeshBasicMaterial({ color: PAPER })); paper.position.z = -.02; w.scene.add(paper); w.wall.material.opacity = .3; w.collar([x1 - EDGE[mode], y1, OFF], true);
+  for (const u of [[3.62, 1.52], [4.46, 1.52]] as [number, number][]) { const [x, y] = px(u), color = NAME_COLOR; w.ball(x, y, OFF, r * 1.5, gloss(color, { roughness: .55, specularIntensity: .3, clearcoat: 0, envMapIntensity: .25 })); }
+  const a = px([5.08, 1.34]), b = px([5.95, 1.42]); w.tube(new Track(route([[a[0], a[1], OFF + 34], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, OFF + 34], [b[0], b[1], OFF + 34]], 5)), () => NAME_COLOR, { solid: true }); for (const [x, y] of [a, b]) w.ball(x, y, OFF + 34, r * 1.02, gloss(NAME_COLOR, { roughness: .55, specularIntensity: .3, clearcoat: 0, envMapIntensity: .25 })); void size; return () => {};
 }
 
 function camera(w: World, x: number, y: number, tilt: number, scale = 1) { // a security camera on a bracket, aimed at the tube
@@ -115,8 +117,8 @@ export function layout(id: string, mode: Mode, W: number, H: number) {
 export function build(id: string, mode: Mode, W: number, H: number, start: number, land: number[][][][], pics: Record<string, HTMLImageElement>) {
   const w = new World(mode, W, H), { points, parts, a, b, r, narrow } = layout(id, mode, W, H), [h0, h1] = PANELS.find(p => p.id === id)!.hue; let run = { a: 0, b: 0 };
   const main = new Track(points, start); if (id === "nyc-taxi-insight-agent") { const len = (p: P3[]) => new Track(p).length; run = { a: len(parts![0]), b: main.length - len(parts![1]) }; }
-  const hue = (k: number) => mix(h0, h1, k); w.hue = id === "hero" ? k => { const [x, y] = main.spot(k * main.length), turn = x > W - EDGE[mode] - 8 ? ease(mode === "wide" ? 350 : 250, H - 60, y) : 0; return "#" + new THREE.Color(NAME_COLOR).lerp(new THREE.Color(spectrum(1)), turn).getHexString(); } : hue; if (parts) { const first = new Track(parts[0]), last = new Track(parts[1]); w.tube(first, k => hue(k * first.length / main.length)); w.tube(last, k => hue(1 - (1 - k) * last.length / main.length)); } else w.tube(main, w.hue);
+  const hue = (k: number) => mix(h0, h1, k); w.hue = id === "hero" ? k => { const [x, y] = main.spot(k * main.length), below = x > W - EDGE[mode] - 8 && y > sheet(H); return below ? spectrum(1) : NAME_COLOR; } : hue; if (parts) { const first = new Track(parts[0]), last = new Track(parts[1]); w.tube(first, k => hue(k * first.length / main.length)); w.tube(last, k => hue(1 - (1 - k) * last.length / main.length)); } else if (id === "hero") { const cut = main.points.findIndex(([x, y]) => x > W - EDGE[mode] - 8 && y >= sheet(H)); w.tube(new Track(main.points.slice(0, cut + 1)), () => NAME_COLOR, { solid: true }); w.tube(new Track(main.points.slice(cut)), () => 1); } else w.tube(main, w.hue);
   if (id !== "hero") w.collar([a, 14, OFF], true); if (id !== "contact") w.collar([b, H - 14, OFF], true);
   const draw = id === "hero" ? hero(w, main, mode) : id === "orbit-edge-x" ? orbit(w, main, mode) : id === "nyc-taxi-insight-agent" ? agent(w, main, mode, run) : id === "medix-ai" ? dna(w, main, mode) : id === "globeradio" ? globe(w, main, mode, land) : id === "tools" ? tree(w, main, mode, pics) : connection(w, main, mode);
-  if (id === "hero") w.marbles(t => w.traffic(main)(t).map(({ s }) => ({ s })), main, "#ffffff"); return { w, main, draw };
+  if (id === "hero") w.marbles(t => w.traffic(main)(t).map(({ s }): Ball => { const [x, y, z] = main.spot(s), on = s >= 0 && s <= main.length; return on && !(x > W - EDGE[mode] - 8 && y > sheet(H) - 8) ? { s, at: [x, y, z + w.radius * 1.05], color: PAPER, size: .66, glow: 0, flat: true } : { s }; }), main, "#ffffff"); return { w, main, draw };
 }
