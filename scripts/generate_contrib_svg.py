@@ -306,13 +306,13 @@ def glass(path: str, hue: float, width: float) -> str:
     color = spectrum(hue)
     stroke = lambda w, c, more="": f'<path d="{path}" stroke="{c}" stroke-width="{n(w)}"{more}/>'
     return (
-        f'<g fill="none">{stroke(width + 4, "#000", ' opacity=".34" transform="translate(13 12)" filter="url(#soft)"')}{stroke(width, shade(color, .5))}{stroke(width * .78, shade(color, .6))}'
-        f'{stroke(width * .36, shade(color, 1.16))}<path d="{path}" stroke="#fff" stroke-width="1.6" opacity=".5" transform="translate({n(-width * .27)} {n(-width * .2)})"/></g>'
+        f'<g fill="none">{stroke(width + 4, "#000", ' opacity=".34" transform="translate(13 12)" filter="url(#soft)"')}{stroke(width, shade(color, .52))}{stroke(width * .84, shade(color, .66))}{stroke(width * .62, shade(color, .76))}'
+        f'{stroke(width * .36, shade(color, .88))}<path d="{path}" stroke="#fff" stroke-width="{n(width * .16)}" opacity=".13" transform="translate({n(-width * .18)} {n(-width * .14)})"/></g>'
     )
 
 
 def collar(x: float, y: float, r: float) -> str:
-    return f'<ellipse cx="{n(x)}" cy="{n(y)}" rx="{n(r)}" ry="{n(r * .36)}" fill="none" stroke="#8d98bd" stroke-width="5.5"/><ellipse cx="{n(x)}" cy="{n(y - .8)}" rx="{n(r)}" ry="{n(r * .36)}" fill="none" stroke="#e9eeff" stroke-width="2"/>'
+    return f'<ellipse cx="{n(x)}" cy="{n(y)}" rx="{n(r)}" ry="{n(r * .36)}" fill="none" stroke="#8d98bd" stroke-width="5.5"/><ellipse cx="{n(x)}" cy="{n(y - .8)}" rx="{n(r)}" ry="{n(r * .36)}" fill="none" stroke="#bcc6e4" stroke-width="1.8"/>'
 
 
 def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
@@ -464,8 +464,8 @@ def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
     frames.append((gone + .3, box.leave, h + 30))
     spin = "".join(f"{share(t)}{{transform:translate({n(x)}px,{n(y)}px)}}" for t, x, y in frames)
     marble = (
-        "".join(f'<circle class="ball" style="{after(.028 * k)}" r="{n(box.tube * .56 * (1 - k * .11))}" fill="#b9c8ff" opacity="{n(.5 - k * .07)}"/>' for k in range(6, 0, -1))
-        + f'<g class="ball"><circle r="{box.tube * 2}" fill="url(#halo)"/><circle r="{n(box.tube * .58)}" fill="url(#pearl)"/></g>'
+        "".join(f'<circle class="ball" style="{after(.028 * k)}" r="{n(box.tube * .56 * (1 - k * .11))}" fill="#7f95e6" opacity="{.3 - k * .042:.2f}"/>' for k in range(6, 0, -1))
+        + f'<g class="ball"><circle r="{n(box.tube * 1.3)}" fill="url(#halo)"/><circle r="{n(box.tube * .58)}" fill="url(#pearl)"/></g>'
     )
 
     cubes = ""
@@ -497,7 +497,7 @@ def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
 {keys}{flight("fly", 1.1)}{flight("far", 1.8)}
 @keyframes flash{{0%{{opacity:0;transform:scale(.2)}}.02%{{opacity:1;transform:scale(.2);animation-timing-function:ease-out}}.9%{{opacity:1;transform:scale(1.1)}}3.4%,100%{{opacity:0;transform:scale(.8)}}}}
 @keyframes seen{{0%{{opacity:0}}.3%{{opacity:1}}6%{{opacity:.78}}50%{{opacity:.78}}50.1%,100%{{opacity:0}}}}
-@keyframes edge{{0%{{opacity:0}}.1%{{opacity:1}}1.9%,100%{{opacity:0}}}}
+@keyframes edge{{0%{{opacity:0}}.1%{{opacity:.45}}1.9%,100%{{opacity:0}}}}
 @keyframes ring{{0%{{opacity:0;transform:scale(.03)}}.02%{{opacity:1;transform:scale(.03);animation-timing-function:cubic-bezier(.1,.7,.4,1)}}8%,100%{{opacity:0;transform:none}}}}
 @keyframes ball{{0%{{transform:translate({nozzle[0]}px,{nozzle[1] - 30}px)}}{spin}100%{{transform:translate({box.leave}px,{h + 30}px)}}}}
 @keyframes show{{0%,{share(DROP - .03)}{{opacity:0}}{share(DROP)},{share(gone + .25)}{{opacity:1}}{share(gone + .3)},100%{{opacity:0}}}}
@@ -518,12 +518,12 @@ def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
     funnel_back = f'<ellipse cx="{box.leave}" cy="{exit_y}" rx="{n(cup)}" ry="{n(cup * .36)}" fill="{shade(tone, .22)}" stroke="{shade(tone, .8)}" stroke-width="3"/>'
     funnel = (
         f'<path d="M{n(box.leave - cup)} {exit_y}A{n(cup)} {n(cup * .36)} 0 0 0 {n(box.leave + cup)} {exit_y}L{n(box.leave + box.tube / 2)} {exit_y + 30}H{n(box.leave - box.tube / 2)}Z" fill="url(#cup)"/>'
-        f'<path d="M{n(box.leave - cup)} {exit_y}A{n(cup)} {n(cup * .36)} 0 0 0 {n(box.leave + cup)} {exit_y}" fill="none" stroke="#e9eeff" stroke-width="3"/>'
+        f'<path d="M{n(box.leave - cup)} {exit_y}A{n(cup)} {n(cup * .36)} 0 0 0 {n(box.leave + cup)} {exit_y}" fill="none" stroke="#bcc6e4" stroke-width="3"/>'
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
 <title id="t">{stats['total']:,} GitHub contributions in the last year, one tower for each day</title>
-<defs>{letters}{cubes}<radialGradient id="hot"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ffe89a"/><stop offset=".62" stop-color="#ff8243" stop-opacity=".75"/><stop offset="1" stop-color="#ff3d77" stop-opacity="0"/></radialGradient>
-<radialGradient id="pearl" cx=".36" cy=".32" r=".75"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e6ecff"/><stop offset="1" stop-color="#8ea6ff"/></radialGradient><radialGradient id="halo"><stop stop-color="#a9c0ff" stop-opacity=".6"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></radialGradient>
+<defs>{letters}{cubes}<radialGradient id="hot"><stop stop-color="#ffe2b0" stop-opacity=".85"/><stop offset=".35" stop-color="#ffbe6b" stop-opacity=".6"/><stop offset=".68" stop-color="#ff8243" stop-opacity=".28"/><stop offset="1" stop-color="#ff3d77" stop-opacity="0"/></radialGradient>
+<radialGradient id="pearl" cx=".36" cy=".32" r=".75"><stop stop-color="#e9eeff"/><stop offset=".5" stop-color="#b7c5fb"/><stop offset="1" stop-color="#6f86dd"/></radialGradient><radialGradient id="halo"><stop stop-color="#8fa6f5" stop-opacity=".22"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></radialGradient>
 <linearGradient id="cup"><stop stop-color="{shade(tone, 1.15)}"/><stop offset=".35" stop-color="{shade(tone, .85)}"/><stop offset="1" stop-color="{shade(tone, .4)}"/></linearGradient><filter id="soft" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>
 <style>{style}</style><rect width="{w}" height="{h}" fill="{BACK}"/>{way_out}{funnel_back}{copy}
 <g class="deck">{deck}{months}<g class="floor">{waves}</g>{"".join(towers)}<g class="rubble">{"".join(shards)}</g></g>
