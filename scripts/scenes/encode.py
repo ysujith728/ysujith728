@@ -14,7 +14,7 @@ from PIL import Image
 
 FPS, BLOCK = 15, 16
 #            quality, drift allowed on average, drift allowed at any one pixel
-SETTINGS = {"hero": (46, 2.6, 30), "orbit-edge-x": (54, 1.8, 20), "nyc-taxi-insight-agent": (54, 1.8, 20), "sciverify": (52, 2.0, 22), "globeradio": (40, 3.6, 38), "tools": (40, 3.4, 40), "contact": (56, 1.8, 20)}
+SETTINGS = {"hero": (46, 2.6, 30), "orbit-edge-x": (54, 1.8, 20), "nyc-taxi-insight-agent": (54, 1.8, 20), "light-up": (54, 1.8, 20), "path": (54, 1.8, 20), "globeradio": (40, 3.6, 38), "tools": (40, 3.4, 40), "contact": (56, 1.8, 20)}
 
 
 def chunk(name, data):

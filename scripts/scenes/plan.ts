@@ -2,18 +2,28 @@
 // Keep project claims in step with the portfolio's data/projects.ts.
 export type Mode = "wide" | "narrow";
 export const WIDTH = { wide: 1000, narrow: 640 }, EDGE = { wide: 70, narrow: 46 }, LOOP = 8, GAP = 320, FPS = 15;
-export interface Panel { id: string; wide: number; narrow: number; still: number; hue: [number, number]; title?: string; body?: string; note?: string; action?: string; words: { wide: number; narrow: number } }
+export interface Panel { id: string; wide: number; narrow: number; still: number | Record<Mode, number>; hue: [number, number]; title?: string; body?: string; note?: string; action?: string; words: { wide: number; narrow: number } }
 export const PANELS: Panel[] = [
   { id: "hero", wide: 700, narrow: 660, still: .3, hue: [0, 1], words: { wide: 470, narrow: 352 } },
   { id: "orbit-edge-x", wide: 640, narrow: 850, still: .62, hue: [1, .84], words: { wide: 372, narrow: 372 }, title: "Orbit-Edge X", body: "Laptops watch camera feeds and share short text records instead of video. When someone leaves one camera and never reaches the next, it says where to look.", note: "Team of four. I built the coordinator, arrival monitoring and the React dashboard.", action: "View code" },
   { id: "nyc-taxi-insight-agent", wide: 680, narrow: 930, still: .45, hue: [.84, .64], words: { wide: 412, narrow: 440 }, title: "NYC Taxi Insight Agent", body: "Ask about New York taxi trips in plain English. An agent picks SQL, zone lookup, statistics or document search to answer.", note: "Team of four. I built the agent, its API and the guard that limits SQL to read queries.", action: "View code" },
-  { id: "sciverify", wide: 730, narrow: 920, still: .4, hue: [.64, .42], words: { wide: 478, narrow: 476 }, title: "SciVerify", body: "Enter a biomedical claim and see whether the evidence supports it, contradicts it or is not enough to say.", note: "Team of four. I built most of the React interface and the interactive evidence graph.", action: "View code" },
+  { id: "light-up", wide: 660, narrow: 930, still: { wide: .39, narrow: .83 }, hue: [.64, .42], words: { wide: 388, narrow: 420 }, title: "Light Up", body: "A logic puzzle game in Java and JavaFX, played against the computer on boards up to 13 by 13. It searches the board by divide and conquer, tries a bulb, and undoes it if that breaks a rule.", note: "Course project. I built the game, the solver and the leaderboard, which is ranked with merge sort.", action: "View code" },
   { id: "globeradio", wide: 690, narrow: 850, still: .2, hue: [.42, .2], words: { wide: 444, narrow: 430 }, title: "GlobeRadio", body: "Spin a globe, pick a country and listen to its live radio stations.", note: "Team project. I built the listening-session database model, its API and the tracking in the player.", action: "View code" },
+  { id: "path", wide: 610, narrow: 1120, still: .45, hue: [.2, .2], words: { wide: 0, narrow: 0 } },
   { id: "tools", wide: 1130, narrow: 2080, still: .5, hue: [.2, .1], words: { wide: 0, narrow: 0 } },
   { id: "year", wide: 800, narrow: 900, still: 0, hue: [.1, .03], words: { wide: 0, narrow: 0 } },
-  { id: "contact", wide: 600, narrow: 1010, still: .72, hue: [.03, 0], words: { wide: 92, narrow: 86 }, title: "Open a connection", body: "I’m in the B.Tech program in Computer Science and Engineering at Amrita Vishwa Vidyapeetham, 2024 to 2028. Top 500 in the Amazon ML Challenge 2026.", note: "Open to work on AI agents, backends and open-source tools.", action: "Email me" },
+  { id: "contact", wide: 600, narrow: 1010, still: .72, hue: [.03, 0], words: { wide: 92, narrow: 86 }, title: "Open a connection", body: "I’m studying Computer Science and Engineering at Amrita Vishwa Vidyapeetham, 2024 to 2028, with a CGPA of 9.23 out of 10.", note: "Open to backend, full-stack and AI work.", action: "Email me" },
 ];
 export const top = (id: string, mode: Mode) => { let y = 0; for (const p of PANELS) { if (p.id === id) return y; y += p[mode]; } return y; };
+/** From the résumé. Keep the two in step. */
+export const MILESTONES: [when: string, what: string, detail: string][] = [
+  ["Nov 2025", "Three machine learning courses", "DeepLearning.AI and Stanford"],
+  ["Jan to May 2026", "Mentored software development", "Full-stack and backend work with an industry engineer"],
+  ["Aug 2026", "Introduction to Generative AI", "Google certificate"],
+  ["Sep 2026", "NLP on Google Cloud", "Google certificate"],
+  ["Oct 2026", "AI upskilling, from model to app", "Qualcomm certificate"],
+  ["2026", "Amazon ML Challenge", "Placed in the top 500"],
+];
 export const TOOLS: [string, [string, string][]][] = ([
   ["Languages", "Java-Dark:Java Python-Dark:Python C:C CPP:C++ TypeScript:TypeScript JavaScript:JavaScript Haskell-Dark:Haskell Matlab-Dark:MATLAB Bash-Dark:Bash HTML:HTML CSS:CSS"],
   ["Backend", "Spring-Dark:Spring_Boot FastAPI:FastAPI NodeJS-Dark:Node.js ExpressJS-Dark:Express flask:Flask Prisma:Prisma Hibernate-Dark:Hibernate GraphQL-Dark:GraphQL"],
