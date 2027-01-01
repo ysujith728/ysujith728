@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""
-Commit City 3D — 3-Act Cinematic Loop:
-  ACT 1: Cyber-Miner builds your 3D isometric contribution skyline (Jan -> Dec)
-  ACT 2: Orbital bombs drop from the sky and blast the buildings into embers
-  ACT 3: "BREAK -> REBUILD." flash, embers clear, miner rebuilds again forever
+"""A year of GitHub contributions, smashed by a marble and rebuilt.
 
-Pure SVG + SMIL/CSS animations (zero JS, 100% GitHub README compatible).
-Strictly matched to Sri Sai Sujith's DEVELOPER_OS theme (cyan / sky / purple / emerald).
+Each tower is a day. A marble drops out of the glass tube that runs down the
+README, bounces through the year and shatters the towers around each landing.
+Its highest bounce is saved for the best day. Then it rolls into the next tube
+and the year is rebuilt.
+
+Writes two animated SVGs, one for wide screens and one for phones. They use CSS
+animation only, so they run inside a GitHub README, and they show the finished
+year standing still when the visitor's system asks for reduced motion.
 """
 
 from __future__ import annotations
 
 import datetime as dt
-import html
 import json
 import math
 import os
@@ -22,44 +23,24 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 
 DEFAULT_USERNAME = "ysujith728"
 DEFAULT_OUTPUT = Path("assets/contribution-animation.svg")
 
-COLORS = {
-    "bg_0": "#050814",
-    "bg_1": "#0a1124",
-    "bg_2": "#04070e",
-    "topbar": "#0c1220",
-    "tab_bg": "#131c31",
-    "border": "#1e293b",
-    "text_primary": "#f1f5f9",
-    "text_muted": "#94a3b8",
-    "text_dim": "#64748b",
-    "cyan": "#00f2fe",
-    "sky": "#38bdf8",
-    "indigo": "#818cf8",
-    "violet": "#6366f1",
-    "purple": "#a855f7",
-    "pink": "#ec4899",
-    "emerald": "#10b981",
-    "mint": "#34d399",
-    "amber": "#f59e0b",
-    "orange": "#f97316",
-    "red": "#ef4444",
-}
+# Letter outlines, so the picture needs no fonts.
+ART = json.loads((Path(__file__).parent / "lettering.json").read_text(encoding="utf-8"))
 
-# 3-face isometric shading per contribution tier (top, left_lit, right_dark, stroke)
-TIER_FACES = {
-    0: ("#0d1528", "#0a1120", "#070c18", "#1a263e"),  # Empty lot
-    1: ("#a5b4fc", "#6366f1", "#3730a3", "#818cf8"),  # Indigo low-rise
-    2: ("#7dd3fc", "#0ea5e9", "#0369a1", "#38bdf8"),  # Sky mid-rise
-    3: ("#67e8f9", "#06b6d4", "#0e7490", "#00f2fe"),  # Neon cyan high-rise
-    4: ("#6ee7b7", "#10b981", "#047857", "#34d399"),  # Emerald spire
+BACK = "#0b0d16"
+# Roof, left and right face of a tower for each contribution level.
+FACES = {
+    1: ("#8fc6ff", "#2f86f0", "#1c56ad"),
+    2: ("#8ff5e6", "#16c4b4", "#0c7f7c"),
+    3: ("#fff0a6", "#ffcb33", "#c4871a"),
+    4: ("#ffb3c8", "#ff4f83", "#b52560"),
 }
-
+SPECTRUM = [(122, 77, 255), (47, 143, 255), (18, 207, 196), (142, 224, 74), (255, 210, 63), (255, 130, 67), (255, 61, 119)]
 
 @dataclass
 class ContributionDay:
@@ -102,7 +83,7 @@ def fetch_via_graphql(username: str, token: str) -> Optional[List[ContributionDa
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "commit-city-miner-bomb/1.0",
+            "User-Agent": "commit-city/2.0",
         },
         method="POST",
     )
@@ -128,7 +109,7 @@ def fetch_via_graphql(username: str, token: str) -> Optional[List[ContributionDa
 
 def fetch_via_public_api(username: str) -> List[ContributionDay]:
     url = f"https://github-contributions-api.jogruber.de/v4/{username}?y=last"
-    req = urllib.request.Request(url, headers={"User-Agent": "commit-city-miner-bomb/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "commit-city/2.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return [
@@ -215,583 +196,360 @@ def compute_stats(days: List[ContributionDay]) -> dict:
     }
 
 
-def fmt(val: float) -> str:
-    s = f"{val:.1f}".rstrip("0").rstrip(".")
-    return "0" if s in ("", "-0") else s
+# One loop, in seconds.
+LOOP = 16.0
+GROW_FROM, GROW_TO = 0.3, 4.6
+DROP, LAND = 6.2, 6.75
+MOTTO, CLEAR = 12.7, 15.0
 
 
-def pct(t: float, total: float) -> str:
-    return f"{max(0.0, min(1.0, t / total)):.4f}".rstrip("0").rstrip(".") or "0"
+@dataclass
+class Layout:
+    width: int
+    height: int
+    weeks: int
+    unit: float
+    left: float
+    below: int           # space under the deck for the way out
+    tallest: float
+    enter: Tuple[Tuple[int, int], ...]  # where the tube comes in, ending at the nozzle
+    leave: int           # where the tube goes out
+    title: Tuple[int, int, int]
+    note: Tuple[int, float]
+    room: int
+    motto: int
+    month: int
+    tube: int
 
 
-def building_height(count: int, max_count: int, level: int) -> float:
-    if count <= 0:
-        return 0.0
-    ratio = math.sqrt(count / max(1, max_count))
-    base = 10.0 + ratio * 94.0
-    if level == 4:
-        base += 10.0
-    elif level == 3:
-        base += 4.0
-    return min(120.0, base)
+# The tube has to meet the panels above and below: see scripts/scenes/plan.ts.
+WIDE = Layout(1000, 800, 53, 16.0, 108, 150, 240, ((500, -20), (500, 52), (124, 52), (124, 214)), 872, (196, 142, 56), (180, 21.5), 720, 330, 15, 24)
+NARROW = Layout(640, 900, 26, 19.6, 70, 150, 210, ((46, -20), (46, 200), (46, 330)), 520, (96, 84, 54), (126, 25.5), 500, 440, 19, 22)
+TILT = math.radians(12)
+FLATTEN = math.sin(0.8)
 
 
-def build_miner_svg() -> str:
-    """Crisp Cyber-Miner Builder Bot with glowing visor, helmet lamp & swinging energy pickaxe."""
-    return """
-      <!-- Hover Base Shadow -->
-      <ellipse cx="0" cy="4" rx="10" ry="3.6" fill="#00f2fe" opacity="0.28" filter="url(#glow-soft)"/>
-      <!-- Boots / Legs -->
-      <rect x="-5.5" y="-4" width="4.2" height="7" rx="1.4" fill="#1e293b" stroke="#38bdf8" stroke-width="0.6"/>
-      <rect x="1.3" y="-4" width="4.2" height="7" rx="1.4" fill="#1e293b" stroke="#38bdf8" stroke-width="0.6"/>
-      <!-- Armor Torso -->
-      <rect x="-6.5" y="-14.5" width="13" height="11" rx="2.5" fill="#131c31" stroke="#00f2fe" stroke-width="0.9"/>
-      <rect x="-2.5" y="-11.5" width="5" height="4" rx="1" fill="#00f2fe" opacity="0.9"/>
-      <!-- Helmet & Glowing Visor -->
-      <circle cx="0" cy="-19.5" r="5.6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.1"/>
-      <rect x="-3.8" y="-21.2" width="7.6" height="3.4" rx="1.4" fill="#00f2fe" filter="url(#glow-soft)"/>
-      <!-- Headlamp -->
-      <circle cx="0" cy="-24.6" r="2.1" fill="#fbbf24" filter="url(#glow-strong)"/>
-      <!-- Swinging Energy Pickaxe / Hammer -->
-      <g class="miner-arm" transform="translate(5.5, -12)">
-        <line x1="0" y1="0" x2="11" y2="-10" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-        <path d="M 6 -13 Q 13 -12 15 -4" fill="none" stroke="#00f2fe" stroke-width="2.6" stroke-linecap="round" filter="url(#glow-soft)"/>
-        <circle cx="11.5" cy="-10.5" r="1.8" fill="#fbbf24"/>
-      </g>
-    """
+def n(value: float) -> str:
+    text = f"{value:.1f}".rstrip("0").rstrip(".")
+    return "0" if text in ("", "-0") else text
 
 
-def build_svg(username: str, days: List[ContributionDay], num_cols: int) -> str:
-    stats = compute_stats(days)
-    max_count = max(1, stats["max_day"])
+def share(seconds: float) -> str:
+    return f"{seconds / LOOP * 100:.2f}%"
 
-    width = 940
-    height = 345
 
-    # Aerial oblique-isometric basis vectors
-    c_x, c_y = 13.8, 2.25
-    r_x, r_y = -11.2, 10.8
-    fc_x, fc_y = c_x * 0.80, c_y * 0.80
-    fr_x, fr_y = r_x * 0.80, r_y * 0.80
+def after(seconds: float) -> str:
+    return f"animation-delay:{seconds:.2f}s"
 
-    mid_col = (num_cols - 1) / 2.0
-    mid_row = 3.0
-    center_x = width / 2.0 + 4.0
-    center_y = 224.0
 
-    origin_x = center_x - (mid_col * c_x + mid_row * r_x)
-    origin_y = center_y - (mid_col * c_y + mid_row * r_y)
+def spectrum(k: float) -> str:
+    x = min(.9999, max(0, k)) * (len(SPECTRUM) - 1)
+    i = int(x)
+    return "#" + "".join(f"{round(a + (b - a) * (x - i)):02x}" for a, b in zip(SPECTRUM[i], SPECTRUM[i + 1]))
 
-    def proj(col: float, row: float) -> Tuple[float, float]:
-        return (
-            origin_x + col * c_x + row * r_x,
-            origin_y + col * c_y + row * r_y,
-        )
 
-    def quad_pts(p0, p1, p2, p3) -> str:
-        return " ".join(f"{fmt(x)},{fmt(y)}" for x, y in (p0, p1, p2, p3))
+class Lettering:
+    """Draws words from outlines and remembers which letters were used."""
 
-    # 3-ACT TIMELINE (18.0s total seamless loop!)
-    total_dur = 18.0
-    act1_start = 0.4        # Miner starts building at col 0
-    act1_build_span = 5.4   # Miner finishes sweeping to col 52 by t = 5.8s
-    hold_end = 8.1          #Admire full glowing skyline until t = 8.1s
-    act2_start = 8.3        # Orbital bombs begin dropping from sky!
-    act2_span = 4.6         # Final bomb detonates ~t = 12.9s + blast fade
-    act3_start = 14.6       # "DESTROY? -> REBUILD." mindset card flashes
-    act3_end = 17.3         # Clears right before miner restarts at t = 0.4s
+    def __init__(self) -> None:
+        self.used = {}
 
-    # Platform slab + floating diorama drop shadow & under-glow
-    pad = 1.08
-    pl_tl = proj(-pad, -pad)
-    pl_tr = proj(num_cols - 1 + pad, -pad)
-    pl_br = proj(num_cols - 1 + pad, 6 + pad)
-    pl_bl = proj(-pad, 6 + pad)
-    slab_h = 11.0
+    def width(self, words: str, size: float, face: str) -> float:
+        return sum(ART[face][c][0] for c in words) * size / 1000
 
-    platform_svg = (
-        # Floating Island Under-Glow Shadow
-        f'<polygon points="{quad_pts((pl_tl[0], pl_tl[1]+26), (pl_tr[0], pl_tr[1]+26), (pl_br[0], pl_br[1]+26), (pl_bl[0], pl_bl[1]+26))}" '
-        f'fill="#00f2fe" opacity="0.06" filter="url(#shadow-blur)"/>'
-        # Front slab thickness
-        f'<polygon points="{quad_pts(pl_bl, pl_br, (pl_br[0], pl_br[1]+slab_h), (pl_bl[0], pl_bl[1]+slab_h))}" '
-        f'fill="#091122" stroke="#1e293b" stroke-width="0.9"/>'
-        f'<polygon points="{quad_pts(pl_br, pl_tr, (pl_tr[0], pl_tr[1]+slab_h), (pl_br[0], pl_br[1]+slab_h))}" '
-        f'fill="#060b16" stroke="#1e293b" stroke-width="0.9"/>'
-        # Top glowing platform deck
-        f'<polygon points="{quad_pts(pl_tl, pl_tr, pl_br, pl_bl)}" '
-        f'fill="#080e1c" stroke="url(#slab-edge)" stroke-width="1.4"/>'
+    def draw(self, x: float, y: float, words: str, size: float, face: str = "text", fill: str = "#fff", anchor: str = "start") -> str:
+        x -= self.width(words, size, face) * {"start": 0, "middle": .5, "end": 1}[anchor]
+        out, pen = [], 0
+        for c in words:
+            advance, shape = ART[face][c]
+            if shape:
+                key = f"{face}{ord(c)}"
+                self.used[key] = shape
+                out.append(f'<use href="#{key}" x="{pen}"/>')
+            pen += advance
+        return f'<g transform="translate({n(x)} {n(y)}) scale({size / 1000:.4f})" fill="{fill}">{"".join(out)}</g>'
+
+    def wrap(self, words: str, size: float, face: str, room: float) -> List[str]:
+        rows = [""]
+        for word in words.split():
+            longer = f"{rows[-1]} {word}".strip()
+            if rows[-1] and self.width(longer, size, face) > room:
+                rows.append(word)
+            else:
+                rows[-1] = longer
+        return rows
+
+
+def rounded(points, radius: float) -> str:
+    """Straight runs joined by round corners."""
+    path = f"M{n(points[0][0])} {n(points[0][1])}"
+    for before, corner, following in zip(points, points[1:], points[2:]):
+        def cut(p):
+            length = math.hypot(p[0] - corner[0], p[1] - corner[1]) or 1
+            k = min(radius, length / 2) / length
+            return corner[0] + (p[0] - corner[0]) * k, corner[1] + (p[1] - corner[1]) * k
+        a, b = cut(before), cut(following)
+        path += f"L{n(a[0])} {n(a[1])}Q{n(corner[0])} {n(corner[1])} {n(b[0])} {n(b[1])}"
+    return path + f"L{n(points[-1][0])} {n(points[-1][1])}"
+
+
+def shade(color: str, k: float) -> str:
+    """Towards the background for k below 1, towards white above it."""
+    parts = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    base = [int(BACK[i:i + 2], 16) for i in (1, 3, 5)]
+    mixed = [b + (c - b) * k if k <= 1 else c + (255 - c) * (k - 1) for c, b in zip(parts, base)]
+    return "#" + "".join(f"{round(v):02x}" for v in mixed)
+
+
+def glass(path: str, hue: float, width: float) -> str:
+    """The tube, drawn flat to match the 3D one in the panels above and below."""
+    color = spectrum(hue)
+    stroke = lambda w, c, more="": f'<path d="{path}" stroke="{c}" stroke-width="{n(w)}"{more}/>'
+    return (
+        f'<g fill="none">{stroke(width + 4, "#000", ' opacity=".34" transform="translate(13 12)" filter="url(#soft)"')}{stroke(width, shade(color, .5))}{stroke(width * .78, shade(color, .6))}'
+        f'{stroke(width * .36, shade(color, 1.16))}<path d="{path}" stroke="#fff" stroke-width="1.6" opacity=".5" transform="translate({n(-width * .27)} {n(-width * .2)})"/></g>'
     )
 
-    # Stars
-    rng = random.Random(2026)
-    stars_svg: List[str] = []
-    for _ in range(72):
-        sx = rng.uniform(16, width - 16)
-        sy = rng.uniform(44, 240)
-        sr = rng.choice([0.6, 0.85, 1.1, 1.35])
-        sc = rng.choice(["#e2e8f0", "#bae6fd", "#c4b5fd", "#a5f3fc"])
-        op = rng.uniform(0.2, 0.72)
-        dur = rng.uniform(2.5, 5.8)
-        del_t = rng.uniform(0, 4.0)
-        stars_svg.append(
-            f'<circle cx="{fmt(sx)}" cy="{fmt(sy)}" r="{fmt(sr)}" fill="{sc}" opacity="{fmt(op)}">'
-            f'<animate attributeName="opacity" values="{fmt(op*0.18)};{fmt(op)};{fmt(op*0.18)}" '
-            f'dur="{fmt(dur)}s" begin="{fmt(del_t)}s" repeatCount="indefinite"/></circle>'
-        )
 
-    # Plan bomb strike order: group active columns into ~15 dramatic bombs sweeping across the skyline!
-    active_by_col: Dict[int, List[ContributionDay]] = {}
-    for d in days:
-        if d.count > 0:
-            active_by_col.setdefault(d.col, []).append(d)
-    active_cols = sorted(active_by_col.keys())
+def collar(x: float, y: float, r: float) -> str:
+    return f'<ellipse cx="{n(x)}" cy="{n(y)}" rx="{n(r)}" ry="{n(r * .36)}" fill="none" stroke="#8d98bd" stroke-width="5.5"/><ellipse cx="{n(x)}" cy="{n(y - .8)}" rx="{n(r)}" ry="{n(r * .36)}" fill="none" stroke="#e9eeff" stroke-width="2"/>'
 
-    # Assign each active day a bomb impact time (in chronological sweep order)
-    bomb_events: List[dict] = []
-    col_impact_time: Dict[int, float] = {}
 
-    if active_cols:
-        # Pick up to 15 representative strike columns (always include the peak day column!)
-        peak_day_obj = max(days, key=lambda d: d.count)
-        n_bombs = min(15, len(active_cols))
-        stride = len(active_cols) / n_bombs
-        chosen_cols = sorted({active_cols[min(len(active_cols) - 1, int(i * stride))] for i in range(n_bombs)} | {peak_day_obj.col})
+def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
+    rng = random.Random(728)
+    text = Lettering()
+    w, h, u = box.width, box.height, box.unit
+    wide = box is WIDE
+    last = max(d.col for d in days)
+    first = max(0, last - box.weeks + 1)
+    cells = {(d.col - first, d.row): d for d in days if d.col >= first}
+    cols = last - first + 1
+    start = max(cells, key=lambda c: cells[c].count)
+    best = cells[start]
+    peak = max(1, best.count)
+    week = (u * math.cos(TILT), u * math.sin(TILT) * FLATTEN)
+    row = (-u * math.sin(TILT), u * math.cos(TILT) * FLATTEN)
+    top = h - box.below - box.weeks * week[1] - 7 * row[1]
 
-        for b_idx, bcol in enumerate(chosen_cols):
-            drop_t = act2_start + (b_idx / max(1, len(chosen_cols))) * (act2_span - 0.55)
-            fall_dur = 0.52
-            impact_t = drop_t + fall_dur
-            col_targets = active_by_col.get(bcol, [])
-            avg_row = sum(x.row for x in col_targets) / len(col_targets) if col_targets else 3.0
-            top_h = max((building_height(x.count, max_count, x.level) for x in col_targets), default=20.0)
-            ix, iy = proj(bcol, avg_row)
-            bomb_events.append({
-                "col": bcol,
-                "x": ix,
-                "y": iy - top_h * 0.45,
-                "base_y": iy,
-                "drop_t": drop_t,
-                "impact_t": impact_t,
-                "is_peak": bcol == peak_day_obj.col,
-            })
+    def at(col: float, line: float) -> Tuple[float, float]:
+        return box.left + col * week[0] + line * row[0], top + col * week[1] + line * row[1]
 
-        # Map EVERY active column to its nearest bomb's impact time so neighboring towers blast together!
-        for c in active_cols:
-            nearest = min(bomb_events, key=lambda b: abs(b["col"] - c))
-            # Tiny stagger outward from bomb epicenter
-            col_impact_time[c] = nearest["impact_t"] + abs(nearest["col"] - c) * 0.035
+    def poly(points, fill: str, extra: str = "") -> str:
+        return f'<path fill="{fill}"{extra} d="M{"L".join(f"{n(x)} {n(y)}" for x, y in points)}Z"/>'
 
-    # Build 3D buildings with ACT 1 Miner-Rise + ACT 2 Bomb-Blast Collapse!
-    sorted_days = sorted(days, key=lambda d: (d.col * c_y + d.row * r_y, d.col))
-    buildings_svg: List[str] = []
-    beams_svg: List[str] = []
-    miner_sparks_svg: List[str] = []
-    peak_callout = ""
+    def lot(col: int, line: int, gap: float = .09) -> str:
+        corners = [at(col + gap, line + gap), at(col + 1 - gap, line + gap), at(col + 1 - gap, line + 1 - gap), at(col + gap, line + 1 - gap)]
+        return "M" + "L".join(f"{n(x)} {n(y)}" for x, y in corners) + "Z"
 
-    # Track miner waypoints along active columns (sampled cleanly for smooth hopping!)
-    miner_kf: List[Tuple[float, float, float]] = []
-    if active_cols:
-        first_d = max(active_by_col[active_cols[0]], key=lambda d: d.count)
-        fx, fy = proj(first_d.col, first_d.row)
-        miner_kf.append((0.0, fx - 28.0, fy))
-        miner_kf.append((act1_start, fx, fy))
-        for c in active_cols:
-            build_t = act1_start + (c / max(1, num_cols - 1)) * act1_build_span
-            lead_d = max(active_by_col[c], key=lambda d: d.count)
-            mx, my = proj(lead_d.col, lead_d.row)
-            miner_kf.append((build_t, mx, my))
-            # Emit bright mining build spark burst occasionally
-            if c % 3 == 0 or lead_d.level == 4:
-                sp_end = min(total_dur, build_t + 0.36)
-                miner_sparks_svg.append(
-                    f'<circle cx="{fmt(mx)}" cy="{fmt(my - 4)}" r="2.2" fill="#fbbf24" opacity="0">'
-                    f'<animate attributeName="r" values="2;2;14;14" '
-                    f'keyTimes="0;{pct(build_t, total_dur)};{pct(sp_end, total_dur)};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="opacity" values="0;0;0.9;0;0" '
-                    f'keyTimes="0;{pct(max(0, build_t-0.01), total_dur)};{pct(build_t, total_dur)};{pct(sp_end, total_dur)};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                    f'</circle>'
-                )
-        # Exit miner right off the side before bombing begins!
-        last_x, last_y = miner_kf[-1][1], miner_kf[-1][2]
-        miner_kf.append((act1_start + act1_build_span + 0.5, last_x + 42.0, last_y - 10.0))
-        miner_kf.append((total_dur, last_x + 42.0, last_y - 10.0))
-    else:
-        miner_kf = [(0.0, center_x, center_y), (total_dur, center_x, center_y)]
+    # Floor
+    pad, deep = .5, 12
+    a, b, c, d = at(-pad, -pad), at(cols + pad, -pad), at(cols + pad, 7 + pad), at(-pad, 7 + pad)
+    down = lambda p: (p[0], p[1] + deep)
+    deck = poly([d, c, down(c), down(d)], "#232b45") + poly([c, b, down(b), down(c)], "#141a2d") + poly([a, b, c, d], "#151b2e")
+    deck += f'<path fill="#232b44" d="{"".join(lot(*cell) for cell in cells)}"/>'
 
-    # Deduplicate non-increasing miner timestamps
-    clean_mkf: List[Tuple[float, float, float]] = []
-    for mt, mx, my in miner_kf:
-        ct = max(0.0, min(total_dur, mt))
-        if not clean_mkf or ct > clean_mkf[-1][0] + 0.005:
-            clean_mkf.append((ct, mx, my))
-    if clean_mkf[-1][0] < total_dur:
-        clean_mkf.append((total_dur, clean_mkf[-1][1], clean_mkf[-1][2]))
+    # Where the marble lands: the tallest day in each stretch of the year, in order.
+    active = sorted(c for c in cells if cells[c].count > 0)
+    stretches = min(9 if wide else 7, max(1, len(active)))
+    stops = []
+    for i in range(stretches):
+        group = active[len(active) * i // stretches:len(active) * (i + 1) // stretches]
+        if group:
+            stops.append(start if start in group else max(group, key=lambda c: cells[c].count))
+    stops = sorted(set(stops)) or [(cols // 2, 3)]
+    gaps = [LAND - DROP if i == 0 else (.95 if stop == start else .46) for i, stop in enumerate(stops)]
+    times, clock = [], DROP
+    for gap in gaps:
+        clock += gap
+        times.append(clock)
+    spare = (MOTTO - .9 - LAND) / max(.01, times[-1] - LAND) if times[-1] > MOTTO - .9 else 1
+    times = [LAND + (t - LAND) * spare for t in times]
 
-    miner_times = ";".join(pct(mt, total_dur) for mt, _, _ in clean_mkf)
-    miner_vals = ";".join(f"{fmt(mx)} {fmt(my)}" for _, mx, my in clean_mkf)
-    miner_vis_times = f"0;{pct(0.15, total_dur)};{pct(act1_start + act1_build_span + 0.35, total_dur)};{pct(act1_start + act1_build_span + 0.65, total_dur)};1"
+    def struck(col: int, line: int) -> float:
+        """When the blast from the nearest landing gets here."""
+        i = min(range(len(stops)), key=lambda k: abs(stops[k][0] - col) + abs(stops[k][1] - line) * .15)
+        return times[i] + .035 * math.hypot(stops[i][0] - col, stops[i][1] - line)
 
-    for d in sorted_days:
-        bx, by = proj(d.col, d.row)
-        p_tl = (bx - fc_x/2 - fr_x/2, by - fc_y/2 - fr_y/2)
-        p_tr = (bx + fc_x/2 - fr_x/2, by + fc_y/2 - fr_y/2)
-        p_br = (bx + fc_x/2 + fr_x/2, by + fc_y/2 + fr_y/2)
-        p_bl = (bx - fc_x/2 + fr_x/2, by - fc_y/2 + fr_y/2)
-        top_c, left_c, right_c, edge_c = TIER_FACES[d.level]
+    waves = ""
+    for col in range(cols):
+        for half in (range(0, 4), range(4, 7)):
+            members = [(col, line) for line in half if (col, line) in cells]
+            if members:
+                shape = "".join(lot(*cell, .05) for cell in members)
+                when = struck(col, members[len(members) // 2][1])
+                waves += f'<path class="seen" style="{after(when)}" fill="{spectrum(col / cols)}" d="{shape}"/><path class="edge" style="{after(when)}" fill="#fff" d="{shape}"/>'
 
-        if d.count <= 0:
-            buildings_svg.append(
-                f'<polygon points="{quad_pts(p_tl, p_tr, p_br, p_bl)}" '
-                f'fill="{top_c}" stroke="{edge_c}" stroke-width="0.55" opacity="0.88"/>'
-            )
+    # Towers. Those with a similar wait between rising and bursting share their keyframes.
+    towers, shards, flashes, used = [], [], [], set()
+    for (col, line), day in sorted(cells.items(), key=lambda item: at(*item[0])[1]):
+        if day.count <= 0:
             continue
-
-        h = building_height(d.count, max_count, d.level)
-        t_tl = (p_tl[0], p_tl[1] - h)
-        t_tr = (p_tr[0], p_tr[1] - h)
-        t_br = (p_br[0], p_br[1] - h)
-        t_bl = (p_bl[0], p_bl[1] - h)
-
-        # Glowing foundation pad permanently anchoring the active lot
-        buildings_svg.append(
-            f'<polygon points="{quad_pts(p_tl, p_tr, p_br, p_bl)}" '
-            f'fill="{left_c}" opacity="0.24" stroke="{edge_c}" stroke-width="0.5"/>'
-        )
-
-        # ACT 1: Rise time follows miner smoothly across Jan -> Dec
-        rise_s = act1_start + (d.col / max(1, num_cols - 1)) * act1_build_span + (d.row / 7.0) * 0.14
-        rise_e = rise_s + 0.52
-
-        # ACT 2: Blast collapse time synced with orbital bomb impact!
-        blast_s = col_impact_time.get(d.col, act2_start + act2_span * 0.5)
-        blast_e = min(act3_start - 0.1, blast_s + 0.28)
-
-        k_rs = pct(rise_s, total_dur)
-        k_ri = pct(rise_s + 0.08, total_dur)
-        k_re = pct(rise_e, total_dur)
-        k_bs = pct(blast_s, total_dur)
-        k_be = pct(blast_e, total_dur)
-
-        # Dual-face lit windows on taller buildings
-        windows_svg = ""
-        if d.level >= 3 and h >= 26:
-            floors = min(7, int(h // 11))
-            w_parts: List[str] = []
-            for fi in range(1, floors + 1):
-                wy = fi * (h / (floors + 1))
-                w_parts.append(
-                    f'<line x1="{fmt(p_bl[0]+1.1)}" y1="{fmt(p_bl[1]-wy)}" x2="{fmt(p_br[0]-1.1)}" y2="{fmt(p_br[1]-wy)}" '
-                    f'stroke="#e0f2fe" stroke-width="0.8" opacity="0.48"/>'
-                    f'<line x1="{fmt(p_br[0]+1.0)}" y1="{fmt(p_br[1]-wy)}" x2="{fmt(p_tr[0]-1.0)}" y2="{fmt(p_tr[1]-wy)}" '
-                    f'stroke="#7dd3fc" stroke-width="0.65" opacity="0.28"/>'
-                )
-            windows_svg = "".join(w_parts)
-
-        # Emerald Spire Penthouse Crown, Antenna, Beacon & Atmospheric Light Pillar
-        antenna_svg = ""
-        glow_filt = ' filter="url(#glow-soft)"' if d.level >= 3 else ""
-        if d.level == 4:
-            rx = (t_tl[0] + t_tr[0] + t_br[0] + t_bl[0]) / 4.0
-            ry = (t_tl[1] + t_tr[1] + t_br[1] + t_bl[1]) / 4.0
-            ant_h = 18.0 if d.count == stats["max_day"] else 11.0
-            antenna_svg = (
-                f'<line x1="{fmt(rx)}" y1="{fmt(ry)}" x2="{fmt(rx)}" y2="{fmt(ry - ant_h)}" '
-                f'stroke="{edge_c}" stroke-width="1.1"/>'
-                f'<circle cx="{fmt(rx)}" cy="{fmt(ry - ant_h)}" r="2.2" fill="#ffffff" filter="url(#glow-strong)" class="beacon"/>'
-            )
-            beams_svg.append(
-                f'<rect x="{fmt(rx - 3.2)}" y="{fmt(max(10, ry - 70))}" width="6.4" height="{fmt(ry - max(10, ry - 70))}" '
-                f'fill="url(#spire-beam)" opacity="0">'
-                f'<animate attributeName="opacity" values="0;0;0.34;0.34;0;0" '
-                f'keyTimes="0;{k_rs};{k_re};{k_bs};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                f'</rect>'
-            )
-            if d.count == stats["max_day"]:
-                peak_callout = (
-                    f'<g opacity="0">'
-                    f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
-                    f'keyTimes="0;{k_rs};{k_re};{k_bs};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                    f'<rect x="{fmt(rx - 44)}" y="{fmt(ry - ant_h - 28)}" width="88" height="20" rx="5" '
-                    f'fill="#070c18" fill-opacity="0.92" stroke="{COLORS["mint"]}" stroke-width="1"/>'
-                    f'<polygon points="{fmt(rx-32)},{fmt(ry-ant_h-18)} {fmt(rx-28)},{fmt(ry-ant_h-22)} {fmt(rx-24)},{fmt(ry-ant_h-18)} {fmt(rx-28)},{fmt(ry-ant_h-14)}" fill="{COLORS["cyan"]}"/>'
-                    f'<text x="{fmt(rx + 6)}" y="{fmt(ry - ant_h - 14.5)}" text-anchor="middle" '
-                    f'fill="{COLORS["mint"]}" class="mono" font-size="9.2" font-weight="800">PEAK: {d.count}</text>'
-                    f'</g>'
-                )
-
-        buildings_svg.append(
-            f'<g opacity="0">'
-            f'<title>{html.escape(d.date.isoformat())}: {d.count} contribution{"s" if d.count != 1 else ""}</title>'
-            f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
-            f'keyTimes="0;{k_rs};{k_ri};{k_bs};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'values="0 {fmt(h)};0 {fmt(h)};0 0;0 0;0 {fmt(h*0.85)};0 {fmt(h*0.85)}" '
-            f'keyTimes="0;{k_rs};{k_re};{k_bs};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<polygon points="{quad_pts(p_bl, p_br, t_br, t_bl)}" fill="{left_c}" stroke="{edge_c}" stroke-width="0.45"/>'
-            f'<polygon points="{quad_pts(p_br, p_tr, t_tr, t_br)}" fill="{right_c}" stroke="{edge_c}" stroke-width="0.45"/>'
-            f'<polygon points="{quad_pts(t_tl, t_tr, t_br, t_bl)}" fill="{top_c}" stroke="#ffffff" stroke-width="0.4" stroke-opacity="0.68"{glow_filt}/>'
-            f'{windows_svg}{antenna_svg}'
-            f'</g>'
-        )
-
-    # ACT 2: Orbital Falling Bombs + Explosions + Shockwaves + Debris!
-    bombs_svg: List[str] = []
-    blasts_svg: List[str] = []
-
-    for b in bomb_events:
-        bx = b["x"]
-        by = b["y"]
-        base_y = b["base_y"]
-        dt_t = b["drop_t"]
-        im_t = b["impact_t"]
-        is_pk = b["is_peak"]
-
-        k_d0 = pct(max(0.0, dt_t - 0.01), total_dur)
-        k_ds = pct(dt_t, total_dur)
-        k_im = pct(im_t, total_dur)
-        k_ip = pct(min(total_dur, im_t + 0.012), total_dur)
-        bl_end = min(total_dur, im_t + (0.68 if is_pk else 0.50))
-        k_be = pct(bl_end, total_dur)
-
-        # Falling Kinetic Bomb with blazing plasma tail
-        b_col = COLORS["pink"] if is_pk else COLORS["amber"]
-        bombs_svg.append(
-            f'<g opacity="0">'
-            f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
-            f'keyTimes="0;{k_d0};{k_ds};{k_im};{k_ip};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'values="{fmt(bx)} 10;{fmt(bx)} 10;{fmt(bx)} {fmt(by)};{fmt(bx)} {fmt(by)}" '
-            f'keyTimes="0;{k_ds};{k_im};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<line x1="0" y1="-26" x2="0" y2="-3" stroke="{b_col}" stroke-width="{4.2 if is_pk else 3.2}" stroke-linecap="round" opacity="0.88"/>'
-            f'<line x1="0" y1="-16" x2="0" y2="-2" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>'
-            f'<polygon points="0,4 -4,-4 4,-4" fill="#f8fafc" stroke="{b_col}" stroke-width="0.9"/>'
-            f'</g>'
-        )
-
-        # Blast Core Flash
-        flash_r = 34.0 if is_pk else 24.0
-        blasts_svg.append(
-            f'<circle cx="{fmt(bx)}" cy="{fmt(base_y - 10)}" r="4" fill="url(#blast-grad)" opacity="0">'
-            f'<animate attributeName="r" values="4;4;{fmt(flash_r)};{fmt(flash_r)}" '
-            f'keyTimes="0;{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0;1;0;0" '
-            f'keyTimes="0;{pct(max(0.0, im_t-0.01), total_dur)};{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'</circle>'
-        )
-
-        # Expanding Blast Shockwave Ring (elliptical isometric ring!)
-        blasts_svg.append(
-            f'<ellipse cx="{fmt(bx)}" cy="{fmt(base_y)}" rx="4" ry="2" fill="none" stroke="{b_col}" stroke-width="{2.2 if is_pk else 1.5}" opacity="0">'
-            f'<animate attributeName="rx" values="4;4;{fmt(flash_r*1.65)};{fmt(flash_r*1.65)}" '
-            f'keyTimes="0;{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="ry" values="2;2;{fmt(flash_r*0.72)};{fmt(flash_r*0.72)}" '
-            f'keyTimes="0;{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0;0.95;0;0" '
-            f'keyTimes="0;{pct(max(0.0, im_t-0.01), total_dur)};{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'</ellipse>'
-        )
-
-        # Flying Debris Sparks
-        for ang in ([30, 75, 115, 155, 225, 315] if is_pk else [55, 125, 235, 305]):
-            rad = math.radians(ang)
-            dist = 36.0 if is_pk else 24.0
-            ex = bx + math.cos(rad) * dist
-            ey = base_y - 10 - abs(math.sin(rad)) * dist * 1.1
-            blasts_svg.append(
-                f'<circle cx="{fmt(bx)}" cy="{fmt(base_y - 10)}" r="{2.2 if is_pk else 1.6}" fill="#fde68a" opacity="0">'
-                f'<animate attributeName="cx" values="{fmt(bx)};{fmt(bx)};{fmt(ex)};{fmt(ex)}" '
-                f'keyTimes="0;{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{fmt(base_y-10)};{fmt(base_y-10)};{fmt(ey)};{fmt(ey)}" '
-                f'keyTimes="0;{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="0;0;1;0;0" '
-                f'keyTimes="0;{pct(max(0.0, im_t-0.01), total_dur)};{k_im};{k_be};1" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-                f'</circle>'
+        big = (col, line) == start
+        tall = 14 + (box.tallest - 14) * (day.count / peak) ** .55
+        p1, p2, p3, p4 = at(col + .1, line + .1), at(col + .9, line + .1), at(col + .9, line + .9), at(col + .1, line + .9)
+        up = lambda p: (p[0], p[1] - tall)
+        roof, near, far = FACES[day.level]
+        shape = poly([p4, p3, up(p3), up(p4)], near) + poly([p3, p2, up(p2), up(p3)], far) + poly([up(p1), up(p2), up(p3), up(p4)], roof)
+        rise = GROW_FROM + (GROW_TO - GROW_FROM) * (col + line / 7) / cols
+        hit = struck(col, line)
+        kind = max(0, int((hit - rise) / 1.5))
+        used.add(kind)
+        base = (p1[0] + p3[0]) / 2, (p1[1] + p3[1]) / 2
+        origin = f"transform-origin:{n(base[0])}px {n(p3[1])}px"
+        towers.append(f'<g class="hit h{kind}" style="{origin};{after(hit)}"><g class="up u{kind}" style="{origin};{after(rise)}">{shape}</g></g>')
+        grow = 3.4 if big else .55 + day.level * .2
+        flashes.append(f'<g transform="translate({n(base[0])} {n(base[1] - tall * .45)}) scale({grow:.2f})"><circle class="flash" style="{after(hit)}" r="40" fill="url(#hot)"/></g>')
+        for _ in range(54 if big else 2 + day.level * 2):
+            lift = rng.uniform(.1, 1) * tall
+            angle, reach = rng.uniform(0, math.tau), rng.uniform(.2, 1) * (270 if big else 40 + tall * .6)
+            low, high = box.left + 6, box.left + cols * week[0] - 10
+            x = base[0] + math.cos(angle) * reach
+            if not low < x < high:
+                x = (low if x <= low else high) + rng.uniform(0, reach * .7) * (1 if x <= low else -1)
+            x = min(high, max(low, x))
+            y = top + 3.5 * row[1] + (x - box.left) * week[1] / week[0] + rng.uniform(-.46, .5) * 7 * row[1]
+            size = rng.choice("sml" if day.level > 2 else "ssm")
+            shards.append(
+                f'<g transform="translate({n(base[0])} {n(base[1] - lift)})"><use href="#{size}{day.level}" class="fly{" far" if big else ""}" '
+                f'style="--x:{n(x - base[0])}px;--y:{n(y - base[1] + lift)}px;--h:{n(-rng.uniform(.5, 1.1) * (190 if big else 36 + tall * .5))}px;--r:{rng.choice((-1, 1)) * rng.randint(200, 640)}deg;{after(hit)}"/></g>'
             )
 
-    # Month labels along front plinth
-    month_labels: List[str] = []
-    seen_months = set()
-    last_mx = -999.0
-    for d in sorted(days, key=lambda x: x.date):
-        key = (d.date.year, d.date.month)
-        if key not in seen_months:
-            seen_months.add(key)
-            px, py = proj(d.col, 7.65)
-            if px - last_mx >= 48:
-                month_labels.append(
-                    f'<text x="{fmt(px)}" y="{fmt(py)}" fill="{COLORS["text_dim"]}" '
-                    f'class="mono" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.6">'
-                    f'{d.date.strftime("%b").upper()}</text>'
-                )
-                last_mx = px
+    keys = ""
+    for kind in sorted(used):  # sink out of sight after bursting, then wait to rise again
+        sink = (kind + 1) * 1.5 + .25
+        back = (1.75 + LOOP - (kind + 1) * 1.5) / 2
+        keys += f"@keyframes u{kind}{{0%{{transform:scaleY(0);animation-timing-function:ease-out}}1.8%{{transform:scaleY(1.14)}}2.8%{{transform:scaleY(.96)}}3.7%,{share(sink)}{{transform:none}}{share(sink + .02)},100%{{transform:scaleY(0)}}}}"
+        keys += f"@keyframes h{kind}{{0%{{transform:none;opacity:1}}.5%{{transform:scale(1.3,.85);opacity:1}}1.4%{{transform:scale(1.7,0);opacity:0}}{share(back)}{{transform:none;opacity:0}}{share(back + .02)},100%{{transform:none;opacity:1}}}}"
 
-    # Phase indicator badge in upper-left sky
-    def phase_chip(label: str, color: str, t0: float, t1: float) -> str:
-        return (
-            f'<g opacity="0">'
-            f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
-            f'keyTimes="0;{pct(max(0, t0-0.05), total_dur)};{pct(t0, total_dur)};{pct(t1, total_dur)};{pct(min(total_dur, t1+0.12), total_dur)};1" '
-            f'dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-            f'<rect x="26" y="54" width="214" height="22" rx="6" fill="#0c1220" fill-opacity="0.88" stroke="{color}" stroke-width="1"/>'
-            f'<circle cx="38" cy="65" r="3" fill="{color}"/>'
-            f'<text x="48" y="69" fill="{color}" class="mono" font-size="9.6" font-weight="700" letter-spacing="0.7">{label}</text>'
-            f'</g>'
+    months, previous = "", -999.0
+    for (col, line), day in sorted(cells.items()):
+        if line == 0 and day.date.day <= 7:
+            x, y = at(col + .5, 7 + pad)
+            if x - previous > box.month * 2.7:
+                months += text.draw(x, y + deep + box.month * 1.25, day.date.strftime("%b"), box.month, fill="#8a95b3", anchor="middle")
+                previous = x
+
+    copy = text.draw(box.title[0], box.title[1], f"{stats['total']:,} contributions", box.title[2], "title")
+    run = f"{stats['longest_streak']} day" + ("" if stats["longest_streak"] == 1 else "s")
+    note = f"One marble, one year of work. My best day was {best.count}, on {best.date.day} {best.date.strftime('%B')}, and my longest streak was {run}."
+    if not best.count:
+        note = "A quiet year so far."
+    if not wide:
+        note += " This shows the last six months."
+    for i, words in enumerate(text.wrap(note, box.note[1], "text", box.room)):
+        copy += text.draw(box.title[0] + 1, box.note[0] + i * box.note[1] * 1.42, words, box.note[1], fill="#b9c2d9")
+
+    motto = "Ship. Break. Rebuild."
+    size = min(92.0, (w - (120 if wide else 90)) / text.width(motto, 1, "title"))
+    slogan = text.draw(w / 2, box.motto, motto, size, "title", anchor="middle")
+
+    # The marble's flight, sampled finely enough to look smooth.
+    spots = [at(c + .5, l + .5) for c, l in stops]
+    nozzle = box.enter[-1]
+    exit_y = h - 78
+    frames = [(DROP - .02, nozzle[0], nozzle[1] - 30)]
+    previous, before = (nozzle[0], nozzle[1]), DROP
+    for spot, when, stop in zip(spots, times, stops):
+        high = 0 if before == DROP else (250 if stop == start else 96 + abs(spot[0] - previous[0]) * .3)
+        high = min(high, max(40, min(previous[1], spot[1]) - 190))
+        for k in range(1, 11):
+            s = k / 10
+            fall = s * s if before == DROP else s
+            frames.append((before + (when - before) * s, previous[0] + (spot[0] - previous[0]) * s, previous[1] + (spot[1] - previous[1]) * fall - 4 * high * s * (1 - s)))
+        previous, before = spot, when
+    for k in range(1, 11):  # one last hop into the funnel
+        s = k / 10
+        frames.append((before + .62 * s, previous[0] + (box.leave - previous[0]) * s, previous[1] + (exit_y - previous[1]) * s - 4 * 74 * s * (1 - s)))
+    gone = before + .62
+    frames.append((gone + .3, box.leave, h + 30))
+    spin = "".join(f"{share(t)}{{transform:translate({n(x)}px,{n(y)}px)}}" for t, x, y in frames)
+    marble = (
+        "".join(f'<circle class="ball" style="{after(.028 * k)}" r="{n(box.tube * .56 * (1 - k * .11))}" fill="#b9c8ff" opacity="{n(.5 - k * .07)}"/>' for k in range(6, 0, -1))
+        + f'<g class="ball"><circle r="{box.tube * 2}" fill="url(#halo)"/><circle r="{n(box.tube * .58)}" fill="url(#pearl)"/></g>'
+    )
+
+    cubes = ""
+    for level, (roof, near, far) in FACES.items():
+        for name, k in (("s", 2.6), ("m", 4.1), ("l", 6)):
+            cubes += (
+                f'<g id="{name}{level}"><path fill="{roof}" d="M0 {n(-k)}L{n(k)} {n(-k * .4)}L0 {n(k * .2)}L{n(-k)} {n(-k * .4)}Z"/>'
+                f'<path fill="{near}" d="M{n(-k)} {n(-k * .4)}L0 {n(k * .2)}V{n(k * 1.3)}L{n(-k)} {n(k * .7)}Z"/>'
+                f'<path fill="{far}" d="M{n(k)} {n(-k * .4)}L0 {n(k * .2)}V{n(k * 1.3)}L{n(k)} {n(k * .7)}Z"/></g>'
+            )
+
+    def flight(name: str, seconds: float) -> str:
+        path = "".join(
+            f"{seconds * s / LOOP * 100:.2f}%{{opacity:1;transform:translate(calc(var(--x)*{s:.2f}),calc(var(--y)*{s:.2f} + var(--h)*{4 * s * (1 - s):.2f})) rotate(calc(var(--r)*{s:.2f}))}}"
+            for s in (.001, .12, .25, .38, .5, .62, .75, .88, 1)
         )
+        end = "transform:translate(var(--x),var(--y)) rotate(var(--r))"
+        return f"@keyframes {name}{{0%{{opacity:0}}{path}50%{{opacity:1;{end}}}50.1%,100%{{opacity:0;{end}}}}}"
 
-    phases_svg = (
-        phase_chip("ACT 01 // MINER BUILDING", COLORS["cyan"], 0.1, hold_end)
-        + phase_chip("ACT 02 // ORBITAL STRIKE", COLORS["amber"], act2_start - 0.1, act3_start - 0.2)
-        + phase_chip("ACT 03 // REBUILD MATRIX", COLORS["purple"], act3_start - 0.1, total_dur - 0.15)
-    )
-
-    # ACT 3 Mindset Overlay
-    rebuild_overlay = (
-        f'<g opacity="0">'
-        f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
-        f'keyTimes="0;{pct(act3_start-0.1, total_dur)};{pct(act3_start+0.2, total_dur)};{pct(act3_end-0.3, total_dur)};{pct(act3_end, total_dur)};1" '
-        f'dur="{fmt(total_dur)}s" repeatCount="indefinite"/>'
-        f'<rect x="{fmt(width/2 - 205)}" y="176" width="410" height="66" rx="12" '
-        f'fill="#070c18" fill-opacity="0.93" stroke="url(#accent-line)" stroke-width="1.6" filter="url(#glow-soft)"/>'
-        f'<text x="{fmt(width/2)}" y="205" text-anchor="middle" fill="{COLORS["cyan"]}" '
-        f'class="mono" font-size="16" font-weight="800" letter-spacing="2.2">SHIP → BREAK → REBUILD</text>'
-        f'<text x="{fmt(width/2)}" y="226" text-anchor="middle" fill="{COLORS["mint"]}" '
-        f'class="mono" font-size="10" font-weight="600" letter-spacing="1.2">'
-        f'{stats["total"]:,} COMMITS • {stats["active_days"]} DAYS • ALWAYS SHOWING UP</text>'
-        f'</g>'
-    )
-
-    legend_x = width - 150
-    legend_y = height - 12
-    legend_cells = "".join(
-        f'<rect x="{fmt(legend_x + 32 + i * 13)}" y="{fmt(legend_y - 8)}" width="9.5" height="9.5" rx="2" '
-        f'fill="{TIER_FACES[i][1]}" stroke="{TIER_FACES[i][3]}" stroke-width="0.6"/>'
-        for i in range(5)
-    )
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="Commit City 3D Miner and Orbital Strike for {html.escape(username)}">
-  <title>COMMIT_CITY_3D // {html.escape(username)} — Build, Blast, Rebuild</title>
-  <defs>
-    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{COLORS['cyan']}"/>
-      <stop offset="38%" stop-color="{COLORS['sky']}"/>
-      <stop offset="72%" stop-color="{COLORS['purple']}"/>
-      <stop offset="100%" stop-color="{COLORS['emerald']}"/>
-    </linearGradient>
-
-    <linearGradient id="slab-edge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{COLORS['violet']}"/>
-      <stop offset="48%" stop-color="{COLORS['cyan']}"/>
-      <stop offset="100%" stop-color="{COLORS['emerald']}"/>
-    </linearGradient>
-
-    <linearGradient id="spire-beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0.78"/>
-    </linearGradient>
-
-    <radialGradient id="blast-grad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.92"/>
-      <stop offset="70%" stop-color="#f97316" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="glow-strong" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-
-    <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="1.4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-
-    <filter id="shadow-blur" x="-20%" y="-20%" width="140%" height="160%">
-      <feGaussianBlur stdDeviation="12"/>
-    </filter>
-  </defs>
-
-  <style>
-    .mono {{ font-family: 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-    @keyframes beacon-blink {{ 0%, 100% {{ opacity: 0.4; }} 50% {{ opacity: 1; }} }}
-    @keyframes swing-pick {{
-      0%, 100% {{ transform: rotate(-28deg); }}
-      50% {{ transform: rotate(32deg); }}
-    }}
-    .beacon {{ animation: beacon-blink 1.4s ease-in-out infinite; }}
-    .miner-arm {{ transform-box: fill-box; transform-origin: 0% 100%; animation: swing-pick 0.28s ease-in-out infinite; }}
-  </style>
-
-  <!-- Subtle Twinkling Stars (Transparent Background — blends natively into GitHub README!) -->
-  <g id="stars" opacity="0.72">{"".join(stars_svg)}</g>
-
-  <!-- Atmospheric Light Pillars behind Emerald Spires -->
-  <g id="spire-beams">{"".join(beams_svg)}</g>
-
-  <!-- Floating 3D Isometric Platform -->
-  <g id="platform">{platform_svg}</g>
-
-  <!-- Painter's-Order 3D Skyline -->
-  <g id="city-skyline">{"".join(buildings_svg)}</g>
-
-  <!-- Peak Spire Callout -->
-  {peak_callout}
-
-  <!-- ACT 1: Mining Build Sparks & Cyber-Miner Bot -->
-  <g id="miner-sparks">{"".join(miner_sparks_svg)}</g>
-  <g id="cyber-miner" opacity="0">
-    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="{miner_vis_times}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="translate" values="{miner_vals}" keyTimes="{miner_times}" dur="{fmt(total_dur)}s" repeatCount="indefinite"/>
-    {build_miner_svg()}
-  </g>
-
-  <!-- ACT 2: Orbital Falling Bombs & Explosions -->
-  <g id="falling-bombs" filter="url(#glow-soft)">{"".join(bombs_svg)}</g>
-  <g id="blast-effects">{"".join(blasts_svg)}</g>
-
-  <!-- Diagonal Month Labels -->
-  <g id="months">{"".join(month_labels)}</g>
-
-  <!-- Minimal Native Legend -->
-  <text x="20" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5" font-weight="600">
-    {stats['total']:,} contributions • {stats['active_days']} active days • longest streak {stats['longest_streak']}d
-  </text>
-  <text x="{fmt(legend_x)}" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5">Less</text>
-  {legend_cells}
-  <text x="{fmt(legend_x + 102)}" y="{fmt(legend_y)}" fill="{COLORS['text_dim']}" class="mono" font-size="9.5">More</text>
-</svg>
+    jolts = "".join(f"{share(t)}{{transform:none}}{share(t + .05)}{{transform:translate({-b}px,{b}px)}}{share(t + .12)}{{transform:translate({b}px,{-b * .6:.0f}px)}}{share(t + .2)}{{transform:none}}" for t, stop in zip(times, stops) for b in ((9,) if stop == start else (3,)))
+    names = "".join(f".u{k}{{animation-name:u{k}}}.h{k}{{animation-name:h{k}}}" for k in sorted(used))
+    style = f"""
+.fly,.flash,.seen,.edge,.ring,.motto,.ball{{opacity:0}}
+@media (prefers-reduced-motion:no-preference){{
+.up,.hit,.fly,.flash,.seen,.edge,.ring,.motto,.rubble,.floor,.deck,.ball{{animation:{LOOP:g}s linear infinite both}}{names}
+.fly{{animation-name:fly}}.far{{animation-name:far}}.flash{{animation-name:flash}}.seen{{animation-name:seen}}.edge{{animation-name:edge}}.ring{{animation-name:ring}}.ball{{animation-name:ball,show}}
+.motto{{animation-name:motto;transform-origin:{w / 2:g}px {box.motto - size * .3:.0f}px}}.rubble{{animation-name:rubble}}.floor{{animation-name:rubble}}.deck{{animation-name:jolt}}
+}}
+{keys}{flight("fly", 1.1)}{flight("far", 1.8)}
+@keyframes flash{{0%{{opacity:0;transform:scale(.2)}}.02%{{opacity:1;transform:scale(.2);animation-timing-function:ease-out}}.9%{{opacity:1;transform:scale(1.1)}}3.4%,100%{{opacity:0;transform:scale(.8)}}}}
+@keyframes seen{{0%{{opacity:0}}.3%{{opacity:1}}6%{{opacity:.78}}50%{{opacity:.78}}50.1%,100%{{opacity:0}}}}
+@keyframes edge{{0%{{opacity:0}}.1%{{opacity:1}}1.9%,100%{{opacity:0}}}}
+@keyframes ring{{0%{{opacity:0;transform:scale(.03)}}.02%{{opacity:1;transform:scale(.03);animation-timing-function:cubic-bezier(.1,.7,.4,1)}}8%,100%{{opacity:0;transform:none}}}}
+@keyframes ball{{0%{{transform:translate({nozzle[0]}px,{nozzle[1] - 30}px)}}{spin}100%{{transform:translate({box.leave}px,{h + 30}px)}}}}
+@keyframes show{{0%,{share(DROP - .03)}{{opacity:0}}{share(DROP)},{share(gone + .25)}{{opacity:1}}{share(gone + .3)},100%{{opacity:0}}}}
+@keyframes rubble{{0%,{share(LAND - .15)}{{opacity:0}}{share(LAND - .1)},{share(CLEAR)}{{opacity:1}}{share(CLEAR + .6)},100%{{opacity:0}}}}
+@keyframes motto{{0%,{share(MOTTO)}{{opacity:0;transform:scale(1.25);animation-timing-function:cubic-bezier(.2,.9,.3,1)}}{share(MOTTO + .5)},{share(CLEAR - .1)}{{opacity:1;transform:none}}{share(CLEAR + .3)},100%{{opacity:0;transform:none}}}}
+@keyframes jolt{{0%{{transform:none}}{jolts}100%{{transform:none}}}}
 """
-    return svg
+    style = "".join(line.strip() for line in style.splitlines())
+    letters = "".join(f'<path id="{key}" d="{shape}"/>' for key, shape in text.used.items())
+    rings_svg = "".join(
+        f'<ellipse class="ring" style="{after(t)};transform-origin:{n(x)}px {n(y)}px" cx="{n(x)}" cy="{n(y)}" rx="{r}" ry="{r * .6:.0f}" stroke="{spectrum(stop[0] / cols)}" stroke-width="{4 if stop != start else 7}"/>'
+        for (x, y), t, stop in zip(spots, times, stops) for r in ((96,) if stop != start else (w * .3, w * .5))
+    )
+    way_in = glass(rounded(box.enter, 62 if wide else 20), .1, box.tube) + collar(nozzle[0], nozzle[1], box.tube * .72) + collar(box.enter[0][0], 14, box.tube * .64)
+    way_out = glass(f"M{box.leave} {exit_y + 22}V{h + 20}", .03, box.tube) + collar(box.leave, h - 14, box.tube * .64)
+    cup = box.tube * 1.9
+    tone = spectrum(.03)
+    funnel_back = f'<ellipse cx="{box.leave}" cy="{exit_y}" rx="{n(cup)}" ry="{n(cup * .36)}" fill="{shade(tone, .22)}" stroke="{shade(tone, .8)}" stroke-width="3"/>'
+    funnel = (
+        f'<path d="M{n(box.leave - cup)} {exit_y}A{n(cup)} {n(cup * .36)} 0 0 0 {n(box.leave + cup)} {exit_y}L{n(box.leave + box.tube / 2)} {exit_y + 30}H{n(box.leave - box.tube / 2)}Z" fill="url(#cup)"/>'
+        f'<path d="M{n(box.leave - cup)} {exit_y}A{n(cup)} {n(cup * .36)} 0 0 0 {n(box.leave + cup)} {exit_y}" fill="none" stroke="#e9eeff" stroke-width="3"/>'
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">
+<title id="t">{stats['total']:,} GitHub contributions in the last year, one tower for each day</title>
+<defs>{letters}{cubes}<radialGradient id="hot"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ffe89a"/><stop offset=".62" stop-color="#ff8243" stop-opacity=".75"/><stop offset="1" stop-color="#ff3d77" stop-opacity="0"/></radialGradient>
+<radialGradient id="pearl" cx=".36" cy=".32" r=".75"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e6ecff"/><stop offset="1" stop-color="#8ea6ff"/></radialGradient><radialGradient id="halo"><stop stop-color="#a9c0ff" stop-opacity=".6"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="cup"><stop stop-color="{shade(tone, 1.15)}"/><stop offset=".35" stop-color="{shade(tone, .85)}"/><stop offset="1" stop-color="{shade(tone, .4)}"/></linearGradient><filter id="soft" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<style>{style}</style><rect width="{w}" height="{h}" fill="{BACK}"/>{way_out}{funnel_back}{copy}
+<g class="deck">{deck}{months}<g class="floor">{waves}</g>{"".join(towers)}<g class="rubble">{"".join(shards)}</g></g>
+<g fill="none">{rings_svg}</g>{"".join(flashes)}{marble}{funnel}{way_in}<g class="motto">{slogan}</g></svg>
+"""
 
 
 def main() -> int:
     username = os.environ.get("GITHUB_USERNAME", DEFAULT_USERNAME).strip() or DEFAULT_USERNAME
-    output_path = Path(os.environ.get("OUTPUT_PATH", str(DEFAULT_OUTPUT)))
+    output = Path(os.environ.get("OUTPUT_PATH", str(DEFAULT_OUTPUT)))
     token = os.environ.get("GITHUB_TOKEN", "").strip()
 
-    days: Optional[List[ContributionDay]] = None
-    if token:
-        print(f"[info] Fetching contributions for '{username}' via GitHub GraphQL API...")
-        days = fetch_via_graphql(username, token)
+    days = fetch_via_graphql(username, token) if token else None
     if not days:
-        print(f"[info] Fetching contributions for '{username}' via public contributions API...")
         days = fetch_via_public_api(username)
+    if not days:
+        print("[error] No contribution data, so the pictures were left as they are.", file=sys.stderr)
+        return 1
 
-    days, num_cols = assign_grid_coordinates(days)
+    days, _ = assign_grid_coordinates(days)
     normalize_levels(days)
     stats = compute_stats(days)
-
-    svg = build_svg(username, days, num_cols)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(svg, encoding="utf-8")
-
-    size_kb = output_path.stat().st_size / 1024.0
-    print(
-        f"[ok] Generated 3-ACT COMMIT_CITY_3D {output_path} ({size_kb:.1f} KB) | "
-        f"{stats['total']} commits, {stats['active_days']} active days, "
-        f"{stats['spires']} spires, max {stats['max_day']} ({stats['peak_date']})"
-    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    for path, box in ((output, WIDE), (output.with_name(f"{output.stem}-narrow{output.suffix}"), NARROW)):
+        path.write_text(build_svg(days, stats, box), encoding="utf-8", newline="\n")
+        print(f"[ok] {path} ({path.stat().st_size / 1024:.0f} KB), {stats['total']} contributions")
     return 0
 
 
