@@ -214,17 +214,14 @@ class Layout:
     tallest: float
     enter: Tuple[Tuple[int, int], ...]  # where the tube comes in, ending at the nozzle
     leave: int           # where the tube goes out
-    title: Tuple[int, int, int]
-    note: Tuple[int, float]
-    room: int
     motto: int
     month: int
     tube: int
 
 
 # The tube has to meet the panels above and below: see scripts/scenes/plan.ts.
-WIDE = Layout(1000, 800, 53, 16.0, 108, 150, 240, ((500, -20), (500, 52), (124, 52), (124, 214)), 872, (196, 142, 56), (180, 21.5), 720, 330, 15, 24)
-NARROW = Layout(640, 900, 26, 19.6, 70, 150, 210, ((46, -20), (46, 200), (46, 330)), 520, (96, 84, 54), (126, 25.5), 500, 440, 19, 22)
+WIDE = Layout(1000, 690, 53, 16.0, 108, 150, 240, ((500, -20), (500, 52), (124, 52), (124, 128)), 872, 232, 15, 24)
+NARROW = Layout(640, 640, 26, 19.6, 70, 150, 210, ((46, -20), (46, 40), (46, 104)), 520, 176, 19, 22)
 TILT = math.radians(12)
 FLATTEN = math.sin(0.8)
 
@@ -268,16 +265,6 @@ class Lettering:
                 out.append(f'<use href="#{key}" x="{pen}"/>')
             pen += advance
         return f'<g transform="translate({n(x)} {n(y)}) scale({size / 1000:.4f})" fill="{fill}">{"".join(out)}</g>'
-
-    def wrap(self, words: str, size: float, face: str, room: float) -> List[str]:
-        rows = [""]
-        for word in words.split():
-            longer = f"{rows[-1]} {word}".strip()
-            if rows[-1] and self.width(longer, size, face) > room:
-                rows.append(word)
-            else:
-                rows[-1] = longer
-        return rows
 
 
 def rounded(points, radius: float) -> str:
@@ -429,16 +416,6 @@ def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
                 months += text.draw(x, y + deep + box.month * 1.25, day.date.strftime("%b"), box.month, fill="#8a95b3", anchor="middle")
                 previous = x
 
-    copy = text.draw(box.title[0], box.title[1], f"{stats['total']:,} contributions", box.title[2], "title")
-    run = f"{stats['longest_streak']} day" + ("" if stats["longest_streak"] == 1 else "s")
-    note = f"One marble, one year of work. My best day was {best.count}, on {best.date.day} {best.date.strftime('%B')}, and my longest streak was {run}."
-    if not best.count:
-        note = "A quiet year so far."
-    if not wide:
-        note += " This shows the last six months."
-    for i, words in enumerate(text.wrap(note, box.note[1], "text", box.room)):
-        copy += text.draw(box.title[0] + 1, box.note[0] + i * box.note[1] * 1.42, words, box.note[1], fill="#b9c2d9")
-
     motto = "Ship. Break. Rebuild."
     size = min(92.0, (w - (120 if wide else 90)) / text.width(motto, 1, "title"))
     slogan = text.draw(w / 2, box.motto, motto, size, "title", anchor="middle")
@@ -525,7 +502,7 @@ def build_svg(days: List[ContributionDay], stats: dict, box: Layout) -> str:
 <defs>{letters}{cubes}<radialGradient id="hot"><stop stop-color="#ffe2b0" stop-opacity=".85"/><stop offset=".35" stop-color="#ffbe6b" stop-opacity=".6"/><stop offset=".68" stop-color="#ff8243" stop-opacity=".28"/><stop offset="1" stop-color="#ff3d77" stop-opacity="0"/></radialGradient>
 <radialGradient id="pearl" cx=".36" cy=".32" r=".75"><stop stop-color="#e9eeff"/><stop offset=".5" stop-color="#b7c5fb"/><stop offset="1" stop-color="#6f86dd"/></radialGradient><radialGradient id="halo"><stop stop-color="#8fa6f5" stop-opacity=".22"/><stop offset="1" stop-color="#6f8cff" stop-opacity="0"/></radialGradient>
 <linearGradient id="cup"><stop stop-color="{shade(tone, 1.15)}"/><stop offset=".35" stop-color="{shade(tone, .85)}"/><stop offset="1" stop-color="{shade(tone, .4)}"/></linearGradient><filter id="soft" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-<style>{style}</style><rect width="{w}" height="{h}" fill="{BACK}"/>{way_out}{funnel_back}{copy}
+<style>{style}</style><rect width="{w}" height="{h}" fill="{BACK}"/>{way_out}{funnel_back}
 <g class="deck">{deck}{months}<g class="floor">{waves}</g>{"".join(towers)}<g class="rubble">{"".join(shards)}</g></g>
 <g fill="none">{rings_svg}</g>{"".join(flashes)}{marble}{funnel}{way_in}<g class="motto">{slogan}</g></svg>
 """

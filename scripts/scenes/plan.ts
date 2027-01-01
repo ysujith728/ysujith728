@@ -10,7 +10,7 @@ export const PANELS: Panel[] = [
   { id: "medix-ai", wide: 650, narrow: 880, still: .3, hue: [.64, .42], words: { wide: 382, narrow: 392 }, title: "Medix AI", body: "A learning platform for medical students with AI explanations, adaptive quizzes and a 3D anatomy viewer.", note: "Team project in a private repository. I worked across the React app and the Express API, including caching and the dashboard endpoint.", action: "Ask for a walkthrough" },
   { id: "orbit-edge-x", wide: 640, narrow: 850, still: .62, hue: [.42, .2], words: { wide: 372, narrow: 372 }, title: "Orbit-Edge X", body: "Laptops watch camera feeds and share short text records instead of video. When someone leaves one camera and never reaches the next, it says where to look.", note: "Team of four. I built the coordinator, arrival monitoring and the React dashboard.", action: "View code" },
   { id: "tools", wide: 1130, narrow: 2080, still: .5, hue: [.2, .1], words: { wide: 0, narrow: 0 } },
-  { id: "year", wide: 800, narrow: 900, still: 0, hue: [.1, .03], words: { wide: 0, narrow: 0 } },
+  { id: "year", wide: 690, narrow: 640, still: 0, hue: [.1, .03], words: { wide: 0, narrow: 0 } },
   { id: "contact", wide: 600, narrow: 1010, still: .72, hue: [.03, 0], words: { wide: 92, narrow: 86 }, title: "Open a connection", body: "I’m studying Computer Science and Engineering at Amrita Vishwa Vidyapeetham, 2024 to 2028, with a CGPA of 9.23 out of 10. Top 500 in the Amazon ML Challenge 2026.", note: "Open to backend, full-stack and AI work.", action: "Email me" },
 ];
 export const top = (id: string, mode: Mode) => { let y = 0; for (const p of PANELS) { if (p.id === id) return y; y += p[mode]; } return y; };
