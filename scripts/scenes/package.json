@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
