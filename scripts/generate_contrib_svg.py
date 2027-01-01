@@ -32,7 +32,7 @@ DEFAULT_OUTPUT = Path("assets/contribution-animation.svg")
 # Letter outlines, so the picture needs no fonts.
 ART = json.loads((Path(__file__).parent / "lettering.json").read_text(encoding="utf-8"))
 
-BACK = "#0b0d16"
+BACK = "#0c0d16"
 # Roof, left and right face of a tower for each contribution level.
 FACES = {
     1: ("#8fc6ff", "#2f86f0", "#1c56ad"),

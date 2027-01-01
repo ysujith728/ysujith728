@@ -51,7 +51,7 @@ def encode(job):
         image = Image.open(file).convert("RGBA")
         now = np.asarray(image).astype(np.int16)
         if sent is None:
-            body.append([0, 0, w, h, picture(image, quality + 14), 1]); sent = now.copy(); plain = now[..., :3].mean((0, 1)).astype(np.uint8); continue
+            body.append([0, 0, w, h, picture(image, 90), 1]); sent = now.copy(); plain = now[..., :3].mean((0, 1)).astype(np.uint8); continue
         drift = np.abs(now[..., :3] - sent[..., :3]).max(2)
         full = np.zeros((rows * BLOCK, cols * BLOCK), np.int16); full[:h, :w] = drift
         tiles = full.reshape(rows, BLOCK, cols, BLOCK)
