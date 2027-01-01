@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - "scripts/generate_contrib_svg.py"
+      - "scripts/lettering.json"
       - ".github/workflows/update-contributions.yml"
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Cyber-Galaga contribution SVG
+      - name: Draw the contribution star
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ysujith728
@@ -34,12 +35,12 @@ jobs:
 
       - name: Commit & push updated SVG if changed
         run: |
-          if git diff --quiet assets/contribution-animation.svg; then
-            echo "No changes to assets/contribution-animation.svg"
+          git add assets/contribution-animation.svg assets/contribution-animation-narrow.svg
+          if git diff --cached --quiet; then
+            echo "The star has not changed"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contribution-animation.svg
-          git commit -m "chore: update Cyber-Galaga contribution animation"
+          git commit -m "chore: update the contribution star"
           git push
