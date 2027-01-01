@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "6.0.2",
+    "@fontsource/ibm-plex-sans": "6.0.2",
+    "esbuild": "0.28.2",
+    "katex": "0.19.7",
+    "playwright-core": "1.66.1",
+    "three": "0.186.1",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}
