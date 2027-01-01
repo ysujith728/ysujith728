@@ -6,7 +6,7 @@ import { EDGE, GAP, LOOP, PANELS, TOOLS, spectrum, type Mode } from "./plan";
 import { BACK, COS, K, SPEED, Track, World, at, clamp, ease, gloss, light, mix, mod, route, type Ball, type P3 } from "./world";
 
 type Draw = (c: CanvasRenderingContext2D, t: number) => void;
-const PEARL = "#f1f3fa"; // the name keeps to one quiet tone
+const NAME_COLOR = "#4f94ff"; // the name keeps to one quiet tone
 const OFF = 30; // how far the tube stands off the wall
 const ends = (id: string, mode: Mode, W: number, H: number) => { const e = EDGE[mode], R = W - e; return ({ hero: [0, R], "orbit-edge-x": [R, e], "nyc-taxi-insight-agent": [e, R], sciverify: [R, e], globeradio: [e, R], tools: [R, mode === "wide" ? W / 2 : e], contact: [mode === "wide" ? 872 : 520, 0] } as Record<string, number[]>)[id]; };
 
@@ -21,8 +21,8 @@ function nameTrack(mode: Mode, W: number, H: number) {
 }
 function hero(w: World, main: Track, mode: Mode): Draw {
   const { size, px } = nameTrack(mode, w.W, w.H); const r = w.radius;
-  for (const u of [[3.62, 1.52], [4.46, 1.52]] as [number, number][]) { const [x, y] = px(u), color = PEARL; w.ball(x, y, OFF, r * 1.5, gloss(color, { emissive: color, emissiveIntensity: .06 })); }
-  const a = px([5.08, 1.34]), b = px([5.95, 1.42]); w.tube(new Track(route([[a[0], a[1], OFF + 34], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, OFF + 34], [b[0], b[1], OFF + 34]], 5)), () => PEARL, { glass: .5 }); for (const [x, y] of [a, b]) w.ball(x, y, OFF + 34, r * 1.02, gloss(PEARL, { emissive: PEARL, emissiveIntensity: .05 })); void size; return () => {};
+  for (const u of [[3.62, 1.52], [4.46, 1.52]] as [number, number][]) { const [x, y] = px(u), color = NAME_COLOR; w.ball(x, y, OFF, r * 1.5, gloss(color, { emissive: color, emissiveIntensity: .06 })); }
+  const a = px([5.08, 1.34]), b = px([5.95, 1.42]); w.tube(new Track(route([[a[0], a[1], OFF + 34], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, OFF + 34], [b[0], b[1], OFF + 34]], 5)), () => NAME_COLOR, { glass: .5 }); for (const [x, y] of [a, b]) w.ball(x, y, OFF + 34, r * 1.02, gloss(NAME_COLOR, { emissive: NAME_COLOR, emissiveIntensity: .05 })); void size; return () => {};
 }
 
 function camera(w: World, x: number, y: number, tilt: number, scale = 1) { // a security camera on a bracket, aimed at the tube
@@ -119,7 +119,7 @@ export function layout(id: string, mode: Mode, W: number, H: number) {
 export function build(id: string, mode: Mode, W: number, H: number, start: number, land: number[][][][], pics: Record<string, HTMLImageElement>) {
   const w = new World(mode, W, H), { points, parts, a, b, r, narrow } = layout(id, mode, W, H), [h0, h1] = PANELS.find(p => p.id === id)!.hue; let run = { a: 0, b: 0 };
   const main = new Track(points, start); if (id === "nyc-taxi-insight-agent") { const len = (p: P3[]) => new Track(p).length; run = { a: len(parts![0]), b: main.length - len(parts![1]) }; } if (id === "sciverify") { const y0 = narrow ? 104 : 96, y1 = narrow ? 424 : 422, part = (p: P3[]) => new Track(route(p, r)).length - 200; run = { a: part([[a, -40, OFF], [a, y0, OFF], [a - r - 200, y0, OFF]]), b: main.length - part([[b + r + 200, y1, OFF], [b, y1, OFF], [b, H + 40, OFF]]) }; }
-  const hue = (k: number) => mix(h0, h1, k); w.hue = id === "hero" ? k => { const [x, y] = main.spot(k * main.length), turn = x > W - EDGE[mode] - 8 ? ease(mode === "wide" ? 350 : 250, H - 60, y) : 0; return "#" + new THREE.Color(PEARL).lerp(new THREE.Color(spectrum(1)), turn).getHexString(); } : hue; if (parts) { const first = new Track(parts[0]), last = new Track(parts[1]); w.tube(first, k => hue(k * first.length / main.length)); w.tube(last, k => hue(1 - (1 - k) * last.length / main.length)); } else w.tube(main, w.hue);
+  const hue = (k: number) => mix(h0, h1, k); w.hue = id === "hero" ? k => { const [x, y] = main.spot(k * main.length), turn = x > W - EDGE[mode] - 8 ? ease(mode === "wide" ? 350 : 250, H - 60, y) : 0; return "#" + new THREE.Color(NAME_COLOR).lerp(new THREE.Color(spectrum(1)), turn).getHexString(); } : hue; if (parts) { const first = new Track(parts[0]), last = new Track(parts[1]); w.tube(first, k => hue(k * first.length / main.length)); w.tube(last, k => hue(1 - (1 - k) * last.length / main.length)); } else w.tube(main, w.hue);
   if (id !== "hero") w.collar([a, 14, OFF], true); if (id !== "contact") w.collar([b, H - 14, OFF], true);
   const draw = id === "hero" ? hero(w, main, mode) : id === "orbit-edge-x" ? orbit(w, main, mode) : id === "nyc-taxi-insight-agent" ? agent(w, main, mode, run) : id === "sciverify" ? jars(w, main, mode, run) : id === "globeradio" ? globe(w, main, mode, land) : id === "tools" ? tree(w, main, mode, pics) : connection(w, main, mode);
   if (id === "hero") w.marbles(t => w.traffic(main)(t).map(({ s }) => ({ s })), main, "#ffffff"); return { w, main, draw };
